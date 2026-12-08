@@ -26,9 +26,12 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -47,8 +50,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -63,12 +68,14 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.alkitab.ardy.data.BookMeta
+import com.alkitab.ardy.data.HistoryEntity
 import com.alkitab.ardy.data.MarkedVerseEntity
 import com.alkitab.ardy.data.VerseEntity
 import com.alkitab.ardy.ui.AlkitabTab
@@ -82,6 +89,18 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
+private sealed class ReaderRow {
+    data class ChapterBanner(val chapter: Int) : ReaderRow()
+    data class VerseItem(val verse: VerseEntity) : ReaderRow()
+}
+
+private val QUICK_HIGHLIGHT_COLORS = listOf(
+    0xFFF59E0BL, // Kuning Emas
+    0xFF10B981L, // Hijau Daun
+    0xFF0284C7L, // Biru Langit
+    0xFFE11D48L  // Merah Muda
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
@@ -92,8 +111,11 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
     val bookId by viewModel.bookId.collectAsState()
     val chapter by viewModel.chapter.collectAsState()
     val books by viewModel.books.collectAsState()
-    val verses by viewModel.verses.collectAsState()
-    val availableChapters by viewModel.availableChapters.collectAsState()
+    val bookVerses by viewModel.bookVerses.collectAsState()
+    val searchQuery by viewModel.searchQuery.collectAsState()
+    val searchResults by viewModel.searchResults.collectAsState()
+    val targetScrollVerse by viewModel.targetScrollVerse.collectAsState()
+    val lastReadMarker by viewModel.lastReadMarker.collectAsState()
     val markedVerses by viewModel.markedVerses.collectAsState()
     val readingHistory by viewModel.readingHistory.collectAsState()
     val translationPacks by viewModel.translationPacks.collectAsState()
@@ -113,8 +135,42 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
     var noteInput by remember { mutableStateOf("") }
     var isPinching by remember { mutableStateOf(false) }
 
+    val listState = rememberLazyListState()
     val markedMap = remember(markedVerses) { markedVerses.associateBy { it.verseKey } }
     val downloadedPacks = remember(translationPacks) { translationPacks.filter { it.isDownloaded } }
+    val parsedTarget = remember(searchQuery, books, translation) { viewModel.parseSearchQuery(searchQuery) }
+
+    // Bangun daftar 1 kitab penuh berkelanjutan dari awal sampai kitab habis
+    val readerRows = remember(bookVerses) {
+        buildList<ReaderRow> {
+            var currentChapter = -1
+            bookVerses.forEach { v ->
+                if (v.chapter != currentChapter) {
+                    currentChapter = v.chapter
+                    add(ReaderRow.ChapterBanner(v.chapter))
+                }
+                add(ReaderRow.VerseItem(v))
+            }
+        }
+    }
+
+    LaunchedEffect(readerRows, targetScrollVerse) {
+        val target = targetScrollVerse ?: return@LaunchedEffect
+        if (readerRows.isEmpty()) return@LaunchedEffect
+        val exactIndex = readerRows.indexOfFirst { row ->
+            row is ReaderRow.VerseItem && row.verse.chapter == target.first && row.verse.verse >= target.second
+        }
+        val chapterIndex = readerRows.indexOfFirst { row ->
+            row is ReaderRow.ChapterBanner && row.chapter == target.first
+        }
+        val finalIndex = when {
+            exactIndex >= 0 -> exactIndex
+            chapterIndex >= 0 -> chapterIndex
+            else -> 0
+        }
+        listState.scrollToItem(finalIndex)
+        viewModel.consumeScrollTarget()
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
@@ -129,30 +185,13 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            AlkitabLogo(size = 36.dp)
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Column {
-                                Text(
-                                    text = "Alkitab",
-                                    color = textColor,
-                                    fontSize = 17.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Text(
-                                    text = "$translation · ${fontSizeSp.roundToInt()} sp",
-                                    color = highlightColor,
-                                    fontSize = 11.sp,
-                                    fontFamily = FontFamily.Monospace
-                                )
-                            }
-                        }
-
-                        if (activeTab == AlkitabTab.READER) {
+                            AlkitabLogo(size = 32.dp)
+                            Spacer(modifier = Modifier.width(8.dp))
                             Surface(
                                 onClick = { showBookPicker = true },
                                 color = subtleSurface,
@@ -160,48 +199,104 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
                                 border = BorderStroke(1.dp, borderStroke)
                             ) {
                                 Text(
-                                    text = "${viewModel.currentBookName(bookId, translation)} $chapter ▾",
+                                    text = "${viewModel.currentBookName(bookId, translation)} ▾",
                                     color = textColor,
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 13.5.sp,
+                                    fontWeight = FontWeight.Bold,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
                                 )
+                            }
+                        }
+
+                        if (activeTab == AlkitabTab.READER) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                val codes = if (downloadedPacks.isNotEmpty()) {
+                                    downloadedPacks.map { it.code }
+                                } else {
+                                    listOf("TB", "TL", "BTO")
+                                }
+                                codes.take(3).forEach { code ->
+                                    val active = code == translation
+                                    Surface(
+                                        onClick = { viewModel.selectTranslation(code) },
+                                        color = if (active) highlightColor else subtleSurface,
+                                        shape = RoundedCornerShape(8.dp),
+                                        border = BorderStroke(1.dp, if (active) highlightColor else borderStroke)
+                                    ) {
+                                        Text(
+                                            text = code,
+                                            color = if (active) contrastOn(highlightColor) else textColor,
+                                            fontSize = 11.5.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp)
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
 
                     if (activeTab == AlkitabTab.READER) {
-                        Row(
+                        // Search bar langsung ketik (mis. Yoh 5:5, Maz 23, atau kata kunci)
+                        OutlinedTextField(
+                            value = searchQuery,
+                            onValueChange = { viewModel.updateSearchQuery(it) },
+                            placeholder = {
+                                Text(
+                                    text = "Ketik cari: Yoh 5:5, Maz 23, atau kata...",
+                                    color = mutedText,
+                                    fontSize = 13.sp
+                                )
+                            },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                            keyboardActions = KeyboardActions(onSearch = { viewModel.executeSearchJump() }),
+                            trailingIcon = {
+                                if (searchQuery.isNotEmpty()) {
+                                    TextButton(onClick = { viewModel.updateSearchQuery("") }) {
+                                        Text("Hapus", color = highlightColor, fontSize = 11.5.sp)
+                                    }
+                                }
+                            },
+                            shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState())
                                 .padding(horizontal = 16.dp)
-                                .padding(bottom = 10.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                .padding(bottom = 8.dp)
+                        )
+
+                        // Banner 1-klik Lompat ke Terakhir Dibaca
+                        Surface(
+                            onClick = { viewModel.jumpToLastReadMarker() },
+                            color = highlightColor.copy(alpha = 0.12f),
+                            shape = RoundedCornerShape(10.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp)
+                                .padding(bottom = 8.dp)
                         ) {
-                            val codes = if (downloadedPacks.isNotEmpty()) {
-                                downloadedPacks.map { it.code }
-                            } else {
-                                listOf("TB", "TL", "BTO")
-                            }
-                            codes.forEach { code ->
-                                val active = code == translation
-                                Surface(
-                                    onClick = { viewModel.selectTranslation(code) },
-                                    color = if (active) highlightColor else subtleSurface,
-                                    shape = RoundedCornerShape(8.dp),
-                                    border = BorderStroke(1.dp, if (active) highlightColor else borderStroke)
-                                ) {
-                                    Text(
-                                        text = code,
-                                        color = if (active) contrastOn(highlightColor) else textColor,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                                    )
-                                }
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "Terakhir ditandai: ${lastReadMarker.bookName} ${lastReadMarker.chapter}:${lastReadMarker.verse}",
+                                    color = highlightColor,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Text(
+                                    text = "Lompat →",
+                                    color = highlightColor,
+                                    fontSize = 11.5.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
                             }
                         }
                     }
@@ -219,17 +314,14 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .navigationBarsPadding()
-                            .padding(horizontal = 8.dp, vertical = 8.dp),
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
                         horizontalArrangement = Arrangement.SpaceEvenly
                     ) {
                         BottomNavItem("Baca", activeTab == AlkitabTab.READER, textColor, highlightColor) {
                             viewModel.selectTab(AlkitabTab.READER)
                         }
-                        BottomNavItem("Ditandai (${markedVerses.size})", activeTab == AlkitabTab.MARKED, textColor, highlightColor) {
-                            viewModel.selectTab(AlkitabTab.MARKED)
-                        }
-                        BottomNavItem("Riwayat", activeTab == AlkitabTab.HISTORY, textColor, highlightColor) {
-                            viewModel.selectTab(AlkitabTab.HISTORY)
+                        BottomNavItem("Ditandai (${markedVerses.size})", activeTab == AlkitabTab.BOOKMARKS, textColor, highlightColor) {
+                            viewModel.selectTab(AlkitabTab.BOOKMARKS)
                         }
                         BottomNavItem("Bahasa", activeTab == AlkitabTab.LANGUAGES, textColor, highlightColor) {
                             viewModel.selectTab(AlkitabTab.LANGUAGES)
@@ -247,7 +339,6 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding)
-                            // Gestur 2 jari khusus pinch-to-zoom font tanpa menghalangi gulir 1 jari
                             .pointerInput(Unit) {
                                 awaitEachGesture {
                                     awaitFirstDown(requireUnconsumed = false)
@@ -269,110 +360,226 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
                                 }
                             }
                     ) {
-                        if (verses.isEmpty()) {
-                            Column(
+                        // Hasil ketik pencarian langsung di atas layar baca
+                        if (searchQuery.trim().isNotEmpty()) {
+                            LazyColumn(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .padding(24.dp),
-                                verticalArrangement = Arrangement.Center,
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                Text(
-                                    text = "Pasal belum tersedia di korpus starter untuk bahasa $translation.",
-                                    color = textColor,
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.SemiBold
-                                )
-                                Spacer(modifier = Modifier.height(10.dp))
-                                Text(
-                                    text = "Pilih pasal tersedia atau impor paket bahasa lengkap di tab Bahasa.",
-                                    color = mutedText,
-                                    fontSize = 13.sp
-                                )
-                                Spacer(modifier = Modifier.height(16.dp))
-                                Button(
-                                    onClick = { showBookPicker = true },
-                                    colors = ButtonDefaults.buttonColors(containerColor = highlightColor)
-                                ) {
-                                    Text("Pilih Kitab & Pasal Tersedia", color = contrastOn(highlightColor))
-                                }
-                            }
-                        } else {
-                            LazyColumn(
-                                modifier = Modifier.fillMaxSize(),
+                                    .background(bgColor),
                                 contentPadding = PaddingValues(16.dp),
                                 verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                item {
-                                    Column(modifier = Modifier.padding(bottom = 6.dp)) {
-                                        Text(
-                                            text = "${viewModel.currentBookName(bookId, translation)} Pasal $chapter",
-                                            color = textColor,
-                                            fontSize = (fontSizeSp + 4f).sp,
-                                            fontWeight = FontWeight.Bold
-                                        )
-                                        Text(
-                                            text = "Cubit 2 jari untuk ubah ukuran teks · Ketuk ayat untuk garis bawah",
-                                            color = mutedText,
-                                            fontSize = 11.5.sp
-                                        )
+                                parsedTarget?.let { target ->
+                                    item {
+                                        Surface(
+                                            onClick = { viewModel.executeSearchJump() },
+                                            color = highlightColor,
+                                            shape = RoundedCornerShape(14.dp),
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Column(modifier = Modifier.padding(14.dp)) {
+                                                Text(
+                                                    text = "Buka ${target.bookName} ${target.chapter}:${target.verse} → sampai habis",
+                                                    color = contrastOn(highlightColor),
+                                                    fontSize = 14.5.sp,
+                                                    fontWeight = FontWeight.Bold
+                                                )
+                                                Text(
+                                                    text = "Menampilkan seluruh isi kitab berkelanjutan mulai dari ayat ini",
+                                                    color = contrastOn(highlightColor).copy(alpha = 0.85f),
+                                                    fontSize = 12.sp
+                                                )
+                                            }
+                                        }
                                     }
                                 }
 
-                                items(verses, key = { it.id }) { verse ->
-                                    val key = "${verse.bookId}:${verse.chapter}:${verse.verse}"
-                                    val marked = markedMap[key]
-                                    val isMarked = marked != null
-
-                                    Column(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .clip(RoundedCornerShape(10.dp))
-                                            .background(
-                                                if (isMarked) highlightColor.copy(alpha = 0.14f)
-                                                else Color.Transparent
-                                            )
-                                            .clickable {
-                                                selectedVerse = verse
-                                                noteInput = marked?.note.orEmpty()
-                                            }
-                                            .padding(horizontal = 10.dp, vertical = 8.dp)
+                                items(searchResults, key = { "sr-${it.id}" }) { match ->
+                                    val bName = viewModel.currentBookName(match.bookId, match.translation)
+                                    Surface(
+                                        onClick = {
+                                            viewModel.openPassage(match.bookId, match.chapter, match.translation, match.verse)
+                                            viewModel.updateSearchQuery("")
+                                        },
+                                        color = subtleSurface,
+                                        shape = RoundedCornerShape(12.dp),
+                                        border = BorderStroke(1.dp, borderStroke),
+                                        modifier = Modifier.fillMaxWidth()
                                     ) {
-                                        Text(
-                                            text = buildAnnotatedString {
-                                                withStyle(
-                                                    SpanStyle(
-                                                        color = highlightColor,
-                                                        fontWeight = FontWeight.Bold,
-                                                        fontSize = (fontSizeSp * 0.78f).sp
-                                                    )
-                                                ) {
-                                                    append("${verse.verse}  ")
-                                                }
-                                                withStyle(
-                                                    SpanStyle(
-                                                        color = if (isMarked) highlightColor else textColor,
-                                                        textDecoration = if (isMarked) TextDecoration.Underline else TextDecoration.None,
-                                                        fontWeight = if (isMarked) FontWeight.SemiBold else FontWeight.Normal
-                                                    )
-                                                ) {
-                                                    append(verse.text)
-                                                }
-                                            },
-                                            fontSize = fontSizeSp.sp,
-                                            lineHeight = (fontSizeSp * 1.52f).sp
-                                        )
-
-                                        if (!marked?.note.isNullOrBlank()) {
+                                        Column(modifier = Modifier.padding(12.dp)) {
+                                            Text(
+                                                text = "$bName ${match.chapter}:${match.verse}",
+                                                color = highlightColor,
+                                                fontSize = 12.5.sp,
+                                                fontWeight = FontWeight.Bold
+                                            )
                                             Spacer(modifier = Modifier.height(4.dp))
                                             Text(
-                                                text = "Catatan: ${marked?.note}",
-                                                color = highlightColor,
-                                                fontSize = 12.sp,
-                                                fontFamily = FontFamily.Monospace
+                                                text = match.text,
+                                                color = textColor,
+                                                fontSize = 13.5.sp,
+                                                maxLines = 3,
+                                                overflow = TextOverflow.Ellipsis
                                             )
                                         }
                                     }
+                                }
+                            }
+                        } else {
+                            // Pembaca 1 Kitab Penuh Berkelanjutan sampai Habis
+                            LazyColumn(
+                                state = listState,
+                                modifier = Modifier.fillMaxSize(),
+                                contentPadding = PaddingValues(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                items(
+                                    items = readerRows,
+                                    key = { row ->
+                                        when (row) {
+                                            is ReaderRow.ChapterBanner -> "ch-${row.chapter}"
+                                            is ReaderRow.VerseItem -> "v-${row.verse.id}"
+                                        }
+                                    }
+                                ) { row ->
+                                    when (row) {
+                                        is ReaderRow.ChapterBanner -> {
+                                            Column(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .padding(top = 10.dp, bottom = 4.dp)
+                                            ) {
+                                                Text(
+                                                    text = "${viewModel.currentBookName(bookId, translation)} Pasal ${row.chapter}",
+                                                    color = highlightColor,
+                                                    fontSize = (fontSizeSp + 3f).sp,
+                                                    fontWeight = FontWeight.Bold
+                                                )
+                                                HorizontalDivider(
+                                                    color = highlightColor.copy(alpha = 0.28f),
+                                                    thickness = 1.dp,
+                                                    modifier = Modifier.padding(top = 4.dp)
+                                                )
+                                            }
+                                        }
+
+                                        is ReaderRow.VerseItem -> {
+                                            val verse = row.verse
+                                            val key = "${verse.bookId}:${verse.chapter}:${verse.verse}"
+                                            val marked = markedMap[key]
+                                            val isMarked = marked != null
+                                            val effectiveColor = if (marked != null && marked.colorHex != 0L) {
+                                                Color(marked.colorHex)
+                                            } else {
+                                                highlightColor
+                                            }
+                                            val isLastReadSpot =
+                                                lastReadMarker.bookId == verse.bookId &&
+                                                    lastReadMarker.chapter == verse.chapter &&
+                                                    lastReadMarker.verse == verse.verse
+
+                                            Row(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .clip(RoundedCornerShape(10.dp))
+                                                    .background(
+                                                        if (isMarked) effectiveColor.copy(alpha = 0.16f)
+                                                        else Color.Transparent
+                                                    )
+                                                    .clickable {
+                                                        selectedVerse = verse
+                                                        noteInput = marked?.note.orEmpty()
+                                                    }
+                                                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                                                verticalAlignment = Alignment.Top
+                                            ) {
+                                                Column(modifier = Modifier.weight(1f)) {
+                                                    Text(
+                                                        text = buildAnnotatedString {
+                                                            withStyle(
+                                                                SpanStyle(
+                                                                    color = effectiveColor,
+                                                                    fontWeight = FontWeight.Bold,
+                                                                    fontSize = (fontSizeSp * 0.78f).sp
+                                                                )
+                                                            ) {
+                                                                append("${verse.verse}  ")
+                                                            }
+                                                            withStyle(
+                                                                SpanStyle(
+                                                                    color = if (isMarked) effectiveColor else textColor,
+                                                                    textDecoration = if (isMarked) TextDecoration.Underline else TextDecoration.None,
+                                                                    fontWeight = if (isMarked) FontWeight.SemiBold else FontWeight.Normal
+                                                                )
+                                                            ) {
+                                                                append(verse.text)
+                                                            }
+                                                        },
+                                                        fontSize = fontSizeSp.sp,
+                                                        lineHeight = (fontSizeSp * 1.52f).sp
+                                                    )
+                                                    if (isLastReadSpot) {
+                                                        Text(
+                                                            text = "● Posisi terakhir dibaca",
+                                                            color = effectiveColor,
+                                                            fontSize = 11.sp,
+                                                            fontWeight = FontWeight.Bold,
+                                                            modifier = Modifier.padding(top = 3.dp)
+                                                        )
+                                                    }
+                                                    if (!marked?.note.isNullOrBlank()) {
+                                                        Text(
+                                                            text = "Catatan: ${marked?.note}",
+                                                            color = mutedText,
+                                                            fontSize = 12.sp,
+                                                            modifier = Modifier.padding(top = 2.dp)
+                                                        )
+                                                    }
+                                                }
+
+                                                // Tombol 1-KLIK langsung tandai & warnai terakhir dibaca
+                                                Box(
+                                                    modifier = Modifier
+                                                        .padding(start = 6.dp, top = 2.dp)
+                                                        .clip(RoundedCornerShape(8.dp))
+                                                        .background(
+                                                            if (isMarked) effectiveColor
+                                                            else subtleSurface
+                                                        )
+                                                        .border(
+                                                            width = 1.dp,
+                                                            color = if (isMarked) effectiveColor else borderStroke,
+                                                            shape = RoundedCornerShape(8.dp)
+                                                        )
+                                                        .clickable {
+                                                            viewModel.quickMarkVerse(
+                                                                verse = verse,
+                                                                colorHex = themeState.highlightColorHex,
+                                                                alreadyMarked = isMarked
+                                                            )
+                                                        }
+                                                        .padding(horizontal = 8.dp, vertical = 5.dp),
+                                                    contentAlignment = Alignment.Center
+                                                ) {
+                                                    Text(
+                                                        text = if (isMarked) "✓" else "Tandai",
+                                                        color = if (isMarked) contrastOn(effectiveColor) else mutedText,
+                                                        fontSize = 10.5.sp,
+                                                        fontWeight = FontWeight.Bold
+                                                    )
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                item {
+                                    Text(
+                                        text = "— Akhir kitab ${viewModel.currentBookName(bookId, translation)} —",
+                                        color = mutedText,
+                                        fontSize = 12.sp,
+                                        modifier = Modifier.padding(vertical = 20.dp)
+                                    )
                                 }
                             }
                         }
@@ -398,23 +605,9 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
                     }
                 }
 
-                AlkitabTab.MARKED -> {
-                    MarkedVersesTab(
+                AlkitabTab.BOOKMARKS -> {
+                    BookmarksAndHistoryTab(
                         markedVerses = markedVerses,
-                        bgColor = bgColor,
-                        subtleSurface = subtleSurface,
-                        textColor = textColor,
-                        mutedText = mutedText,
-                        highlightColor = highlightColor,
-                        borderStroke = borderStroke,
-                        modifier = Modifier.padding(innerPadding),
-                        onOpenVerse = { m -> viewModel.openPassage(m.bookId, m.chapter, m.translation) },
-                        onDeleteMarked = { key -> viewModel.removeMarkedVerse(key) }
-                    )
-                }
-
-                AlkitabTab.HISTORY -> {
-                    HistoryTab(
                         history = readingHistory,
                         subtleSurface = subtleSurface,
                         textColor = textColor,
@@ -422,7 +615,8 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
                         highlightColor = highlightColor,
                         borderStroke = borderStroke,
                         modifier = Modifier.padding(innerPadding),
-                        onOpenItem = { h -> viewModel.openPassage(h.bookId, h.chapter, h.translation) },
+                        onOpenVerse = { bId, ch, tr, vs -> viewModel.openPassage(bId, ch, tr, vs) },
+                        onDeleteMarked = { key -> viewModel.removeMarkedVerse(key) },
                         onClearHistory = { viewModel.clearHistory() }
                     )
                 }
@@ -455,13 +649,12 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
             }
         }
 
-        // Tutorial Interaktif saat pertama kali membuka app
         if (showTutorial) {
             TutorialOverlay(onFinish = { viewModel.completeTutorial() })
         }
     }
 
-    // Bottom Sheet aksi garis bawah ayat
+    // Bottom Sheet aksi pilih warna stabilo cepat + catatan opsional
     selectedVerse?.let { verse ->
         val key = "${verse.bookId}:${verse.chapter}:${verse.verse}"
         val alreadyMarked = markedMap.containsKey(key)
@@ -490,6 +683,29 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
                     lineHeight = 20.sp,
                     color = textColor
                 )
+
+                Text("Pilih Warna Stabilo (1-Klik Langsung Tandai):", color = mutedText, fontSize = 12.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    QUICK_HIGHLIGHT_COLORS.forEach { hex ->
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(Color(hex))
+                                .border(2.dp, textColor.copy(alpha = 0.25f), CircleShape)
+                                .clickable {
+                                    viewModel.toggleUnderlineVerse(
+                                        verse = verse,
+                                        alreadyMarked = false,
+                                        note = noteInput.trim(),
+                                        colorHex = hex
+                                    )
+                                    selectedVerse = null
+                                }
+                        )
+                    }
+                }
+
                 OutlinedTextField(
                     value = noteInput,
                     onValueChange = { noteInput = it },
@@ -505,7 +721,8 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
                             viewModel.toggleUnderlineVerse(
                                 verse = verse,
                                 alreadyMarked = alreadyMarked && noteInput.isEmpty(),
-                                note = noteInput.trim()
+                                note = noteInput.trim(),
+                                colorHex = themeState.highlightColorHex
                             )
                             selectedVerse = null
                         },
@@ -513,7 +730,7 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
-                            text = if (alreadyMarked && noteInput.isEmpty()) "Hapus Garis Bawah" else "Garis Bawahi & Simpan",
+                            text = if (alreadyMarked && noteInput.isEmpty()) "Hapus Tanda" else "Simpan & Tandai",
                             color = contrastOn(highlightColor),
                             fontWeight = FontWeight.SemiBold
                         )
@@ -536,7 +753,6 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
         }
     }
 
-    // Bottom Sheet pemilih 66 Kitab & Pasal
     if (showBookPicker) {
         ModalBottomSheet(
             onDismissRequest = { showBookPicker = false },
@@ -554,7 +770,7 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
                 highlightColor = highlightColor,
                 borderStroke = borderStroke,
                 onSelect = { bId, ch ->
-                    viewModel.openPassage(bId, ch, translation)
+                    viewModel.openPassage(bId, ch, translation, 1)
                     showBookPicker = false
                 }
             )
@@ -575,13 +791,13 @@ private fun BottomNavItem(
             .clip(RoundedCornerShape(10.dp))
             .background(if (selected) highlightColor.copy(alpha = 0.16f) else Color.Transparent)
             .clickable(onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = label,
             color = if (selected) highlightColor else textColor.copy(alpha = 0.72f),
-            fontSize = 11.5.sp,
+            fontSize = 12.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1
         )
@@ -638,7 +854,7 @@ private fun BookAndChapterPicker(
 
         pickedBook?.let { b ->
             Text(
-                text = "Pilih Pasal · ${b.nameId} (${b.chapters} pasal)",
+                text = "Lompat ke Pasal · ${b.nameId} (${b.chapters} pasal)",
                 color = mutedText,
                 fontSize = 12.5.sp
             )
@@ -675,162 +891,171 @@ private fun BookAndChapterPicker(
 }
 
 @Composable
-private fun MarkedVersesTab(
+private fun BookmarksAndHistoryTab(
     markedVerses: List<MarkedVerseEntity>,
-    bgColor: Color,
+    history: List<HistoryEntity>,
     subtleSurface: Color,
     textColor: Color,
     mutedText: Color,
     highlightColor: Color,
     borderStroke: Color,
     modifier: Modifier = Modifier,
-    onOpenVerse: (MarkedVerseEntity) -> Unit,
-    onDeleteMarked: (String) -> Unit
-) {
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        item {
-            Text(
-                text = "Ayat Digarisbawahi (${markedVerses.size})",
-                color = textColor,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold
-            )
-        }
-        if (markedVerses.isEmpty()) {
-            item {
-                Text(
-                    text = "Belum ada ayat yang ditandai. Ketuk ayat di layar Baca untuk menggarisbawahinya agar selalu diingat.",
-                    color = mutedText,
-                    fontSize = 13.5.sp
-                )
-            }
-        } else {
-            items(markedVerses, key = { it.verseKey }) { item ->
-                Surface(
-                    onClick = { onOpenVerse(item) },
-                    color = subtleSurface,
-                    shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, borderStroke),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Text(
-                                text = "${item.bookName} ${item.chapter}:${item.verse} · ${item.translation}",
-                                color = highlightColor,
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = "Hapus",
-                                color = Color(0xFFEF4444),
-                                fontSize = 12.sp,
-                                modifier = Modifier.clickable { onDeleteMarked(item.verseKey) }
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Text(
-                            text = item.verseText,
-                            color = textColor,
-                            fontSize = 13.5.sp,
-                            textDecoration = TextDecoration.Underline
-                        )
-                        if (item.note.isNotBlank()) {
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = "Catatan: ${item.note}",
-                                color = mutedText,
-                                fontSize = 12.sp
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun HistoryTab(
-    history: List<com.alkitab.ardy.data.HistoryEntity>,
-    subtleSurface: Color,
-    textColor: Color,
-    mutedText: Color,
-    highlightColor: Color,
-    borderStroke: Color,
-    modifier: Modifier = Modifier,
-    onOpenItem: (com.alkitab.ardy.data.HistoryEntity) -> Unit,
+    onOpenVerse: (Int, Int, String, Int) -> Unit,
+    onDeleteMarked: (String) -> Unit,
     onClearHistory: () -> Unit
 ) {
+    var subTab by remember { mutableIntStateOf(0) }
     val formatter = remember { SimpleDateFormat("dd MMM, HH:mm", Locale("id", "ID")) }
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Riwayat Bacaan", color = textColor, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                if (history.isNotEmpty()) {
-                    TextButton(onClick = onClearHistory) {
-                        Text("Bersihkan", color = Color(0xFFEF4444))
+    Column(modifier = modifier.fillMaxSize()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            listOf("Ayat Ditandai (${markedVerses.size})", "Riwayat Baca").forEachIndexed { idx, label ->
+                val active = subTab == idx
+                Surface(
+                    onClick = { subTab = idx },
+                    color = if (active) highlightColor else subtleSurface,
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Box(
+                        modifier = Modifier.padding(vertical = 9.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = label,
+                            color = if (active) contrastOn(highlightColor) else textColor,
+                            fontSize = 12.5.sp,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
             }
         }
 
-        if (history.isEmpty()) {
-            item {
-                Text("Belum ada riwayat bacaan.", color = mutedText, fontSize = 13.5.sp)
+        if (subTab == 0) {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                if (markedVerses.isEmpty()) {
+                    item {
+                        Text(
+                            text = "Belum ada ayat yang ditandai. Tekan tombol 'Tandai' di kanan ayat untuk menandai posisi terakhir dibaca.",
+                            color = mutedText,
+                            fontSize = 13.5.sp
+                        )
+                    }
+                } else {
+                    items(markedVerses, key = { it.verseKey }) { item ->
+                        val itemColor = if (item.colorHex != 0L) Color(item.colorHex) else highlightColor
+                        Surface(
+                            onClick = { onOpenVerse(item.bookId, item.chapter, item.translation, item.verse) },
+                            color = itemColor.copy(alpha = 0.12f),
+                            shape = RoundedCornerShape(14.dp),
+                            border = BorderStroke(1.dp, itemColor.copy(alpha = 0.35f)),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(modifier = Modifier.padding(14.dp)) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Text(
+                                        text = "${item.bookName} ${item.chapter}:${item.verse} · ${item.translation}",
+                                        color = itemColor,
+                                        fontSize = 12.5.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = "Hapus",
+                                        color = Color(0xFFEF4444),
+                                        fontSize = 12.sp,
+                                        modifier = Modifier.clickable { onDeleteMarked(item.verseKey) }
+                                    )
+                                }
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    text = item.verseText,
+                                    color = textColor,
+                                    fontSize = 13.5.sp,
+                                    textDecoration = TextDecoration.Underline
+                                )
+                                if (item.note.isNotBlank()) {
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = "Catatan: ${item.note}",
+                                        color = mutedText,
+                                        fontSize = 12.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
             }
         } else {
-            items(history, key = { it.id }) { h ->
-                Surface(
-                    onClick = { onOpenItem(h) },
-                    color = subtleSurface,
-                    shape = RoundedCornerShape(12.dp),
-                    border = BorderStroke(1.dp, borderStroke),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(14.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column {
-                            Text(
-                                text = "${h.bookName} Pasal ${h.chapter}",
-                                color = textColor,
-                                fontSize = 14.5.sp,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                            Text(
-                                text = "Terjemahan ${h.translation}",
-                                color = highlightColor,
-                                fontSize = 12.sp,
-                                fontFamily = FontFamily.Monospace
-                            )
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                if (history.isNotEmpty()) {
+                    item {
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                            TextButton(onClick = onClearHistory) {
+                                Text("Bersihkan Riwayat", color = Color(0xFFEF4444), fontSize = 12.sp)
+                            }
                         }
-                        Text(
-                            text = formatter.format(Date(h.openedAt)),
-                            color = mutedText,
-                            fontSize = 11.5.sp,
-                            fontFamily = FontFamily.Monospace
-                        )
+                    }
+                }
+                if (history.isEmpty()) {
+                    item {
+                        Text("Belum ada riwayat bacaan.", color = mutedText, fontSize = 13.5.sp)
+                    }
+                } else {
+                    items(history, key = { it.id }) { h ->
+                        Surface(
+                            onClick = { onOpenVerse(h.bookId, h.chapter, h.translation, 1) },
+                            color = subtleSurface,
+                            shape = RoundedCornerShape(12.dp),
+                            border = BorderStroke(1.dp, borderStroke),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(14.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column {
+                                    Text(
+                                        text = "${h.bookName} Pasal ${h.chapter}",
+                                        color = textColor,
+                                        fontSize = 14.5.sp,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                    Text(
+                                        text = "Terjemahan ${h.translation}",
+                                        color = highlightColor,
+                                        fontSize = 12.sp,
+                                        fontFamily = FontFamily.Monospace
+                                    )
+                                }
+                                Text(
+                                    text = formatter.format(Date(h.openedAt)),
+                                    color = mutedText,
+                                    fontSize = 11.5.sp,
+                                    fontFamily = FontFamily.Monospace
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -977,7 +1202,6 @@ private fun SettingsAndThemeTab(
     ) {
         Text("Tema Kustom & Ukuran Teks", color = textColor, fontSize = 18.sp, fontWeight = FontWeight.Bold)
 
-        // Ukuran teks manual + 2 jari info
         Surface(color = subtleSurface, shape = RoundedCornerShape(14.dp), border = BorderStroke(1.dp, borderStroke)) {
             Column(modifier = Modifier.padding(14.dp)) {
                 Text("Ukuran Huruf: ${fontSizeSp.roundToInt()} sp (atau cubit 2 jari di layar baca)", color = textColor, fontSize = 13.sp)
@@ -990,7 +1214,6 @@ private fun SettingsAndThemeTab(
             }
         }
 
-        // Custom 3 warna
         Surface(color = subtleSurface, shape = RoundedCornerShape(14.dp), border = BorderStroke(1.dp, borderStroke)) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 SwatchRow("Warna Background", bgSwatches, themeState.bgColorHex, textColor) {
@@ -1005,7 +1228,6 @@ private fun SettingsAndThemeTab(
             }
         }
 
-        // Setelan Pengingat Baca Alkitab
         Surface(color = subtleSurface, shape = RoundedCornerShape(14.dp), border = BorderStroke(1.dp, borderStroke)) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(
@@ -1067,7 +1289,6 @@ private fun SettingsAndThemeTab(
             }
         }
 
-        // Putar Ulang Tutorial
         Button(
             onClick = { viewModel.replayTutorial() },
             colors = ButtonDefaults.buttonColors(containerColor = highlightColor),

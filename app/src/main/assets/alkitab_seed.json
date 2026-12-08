@@ -5,462 +5,799 @@
       "nameId": "Kejadian",
       "nameBatak": "1 Musa",
       "testament": "PL",
-      "chapters": 50
+      "chapters": 50,
+      "aliases": [
+        "kej",
+        "kejadian",
+        "1 musa",
+        "gen"
+      ]
     },
     {
       "id": 2,
       "nameId": "Keluaran",
       "nameBatak": "2 Musa",
       "testament": "PL",
-      "chapters": 40
+      "chapters": 40,
+      "aliases": [
+        "kel",
+        "keluaran",
+        "2 musa",
+        "exo"
+      ]
     },
     {
       "id": 3,
       "nameId": "Imamat",
       "nameBatak": "3 Musa",
       "testament": "PL",
-      "chapters": 27
+      "chapters": 27,
+      "aliases": [
+        "ima",
+        "imamat",
+        "3 musa",
+        "lev"
+      ]
     },
     {
       "id": 4,
       "nameId": "Bilangan",
       "nameBatak": "4 Musa",
       "testament": "PL",
-      "chapters": 36
+      "chapters": 36,
+      "aliases": [
+        "bil",
+        "bilangan",
+        "4 musa",
+        "num"
+      ]
     },
     {
       "id": 5,
       "nameId": "Ulangan",
       "nameBatak": "5 Musa",
       "testament": "PL",
-      "chapters": 34
+      "chapters": 34,
+      "aliases": [
+        "ul",
+        "ula",
+        "ulangan",
+        "5 musa",
+        "deu"
+      ]
     },
     {
       "id": 6,
       "nameId": "Yosua",
       "nameBatak": "Josua",
       "testament": "PL",
-      "chapters": 24
+      "chapters": 24,
+      "aliases": [
+        "yos",
+        "yosua",
+        "josua"
+      ]
     },
     {
       "id": 7,
       "nameId": "Hakim-hakim",
       "nameBatak": "Panguhum",
       "testament": "PL",
-      "chapters": 21
+      "chapters": 21,
+      "aliases": [
+        "hak",
+        "hakim",
+        "panguhum"
+      ]
     },
     {
       "id": 8,
       "nameId": "Rut",
       "nameBatak": "Rut",
       "testament": "PL",
-      "chapters": 4
+      "chapters": 4,
+      "aliases": [
+        "rut"
+      ]
     },
     {
       "id": 9,
       "nameId": "1 Samuel",
       "nameBatak": "1 Samuel",
       "testament": "PL",
-      "chapters": 31
+      "chapters": 31,
+      "aliases": [
+        "1sam",
+        "1 sam",
+        "1 samuel"
+      ]
     },
     {
       "id": 10,
       "nameId": "2 Samuel",
       "nameBatak": "2 Samuel",
       "testament": "PL",
-      "chapters": 24
+      "chapters": 24,
+      "aliases": [
+        "2sam",
+        "2 sam",
+        "2 samuel"
+      ]
     },
     {
       "id": 11,
       "nameId": "1 Raja-raja",
       "nameBatak": "1 Rajaraja",
       "testament": "PL",
-      "chapters": 22
+      "chapters": 22,
+      "aliases": [
+        "1raj",
+        "1 raj",
+        "1 rajaraja"
+      ]
     },
     {
       "id": 12,
       "nameId": "2 Raja-raja",
       "nameBatak": "2 Rajaraja",
       "testament": "PL",
-      "chapters": 25
+      "chapters": 25,
+      "aliases": [
+        "2raj",
+        "2 raj",
+        "2 rajaraja"
+      ]
     },
     {
       "id": 13,
       "nameId": "1 Tawarikh",
       "nameBatak": "1 Kronika",
       "testament": "PL",
-      "chapters": 29
+      "chapters": 29,
+      "aliases": [
+        "1taw",
+        "1 taw",
+        "1 kronika"
+      ]
     },
     {
       "id": 14,
       "nameId": "2 Tawarikh",
       "nameBatak": "2 Kronika",
       "testament": "PL",
-      "chapters": 36
+      "chapters": 36,
+      "aliases": [
+        "2taw",
+        "2 taw",
+        "2 kronika"
+      ]
     },
     {
       "id": 15,
       "nameId": "Ezra",
       "nameBatak": "Esra",
       "testament": "PL",
-      "chapters": 10
+      "chapters": 10,
+      "aliases": [
+        "ezr",
+        "ezra",
+        "esra"
+      ]
     },
     {
       "id": 16,
       "nameId": "Nehemia",
       "nameBatak": "Nehemia",
       "testament": "PL",
-      "chapters": 13
+      "chapters": 13,
+      "aliases": [
+        "neh",
+        "nehemia"
+      ]
     },
     {
       "id": 17,
       "nameId": "Ester",
       "nameBatak": "Ester",
       "testament": "PL",
-      "chapters": 10
+      "chapters": 10,
+      "aliases": [
+        "est",
+        "ester"
+      ]
     },
     {
       "id": 18,
       "nameId": "Ayub",
       "nameBatak": "Job",
       "testament": "PL",
-      "chapters": 42
+      "chapters": 42,
+      "aliases": [
+        "ayb",
+        "ayub",
+        "job"
+      ]
     },
     {
       "id": 19,
       "nameId": "Mazmur",
       "nameBatak": "Psalmen",
       "testament": "PL",
-      "chapters": 150
+      "chapters": 150,
+      "aliases": [
+        "maz",
+        "mzm",
+        "mazmur",
+        "psalmen",
+        "psa"
+      ]
     },
     {
       "id": 20,
       "nameId": "Amsal",
       "nameBatak": "Poda",
       "testament": "PL",
-      "chapters": 31
+      "chapters": 31,
+      "aliases": [
+        "ams",
+        "amsal",
+        "poda",
+        "pro"
+      ]
     },
     {
       "id": 21,
       "nameId": "Pengkhotbah",
       "nameBatak": "Parjamita",
       "testament": "PL",
-      "chapters": 12
+      "chapters": 12,
+      "aliases": [
+        "pkh",
+        "pengkhotbah",
+        "parjamita"
+      ]
     },
     {
       "id": 22,
       "nameId": "Kidung Agung",
       "nameBatak": "Angka Ende",
       "testament": "PL",
-      "chapters": 8
+      "chapters": 8,
+      "aliases": [
+        "kid",
+        "kidung",
+        "angka ende"
+      ]
     },
     {
       "id": 23,
       "nameId": "Yesaya",
       "nameBatak": "Jesaya",
       "testament": "PL",
-      "chapters": 66
+      "chapters": 66,
+      "aliases": [
+        "yes",
+        "yesaya",
+        "jesaya",
+        "isa"
+      ]
     },
     {
       "id": 24,
       "nameId": "Yeremia",
       "nameBatak": "Jeremia",
       "testament": "PL",
-      "chapters": 52
+      "chapters": 52,
+      "aliases": [
+        "yer",
+        "yeremia",
+        "jeremia"
+      ]
     },
     {
       "id": 25,
       "nameId": "Ratapan",
       "nameBatak": "Andung-andung",
       "testament": "PL",
-      "chapters": 5
+      "chapters": 5,
+      "aliases": [
+        "rat",
+        "ratapan",
+        "andung"
+      ]
     },
     {
       "id": 26,
       "nameId": "Yehezkiel",
       "nameBatak": "Hesekiel",
       "testament": "PL",
-      "chapters": 48
+      "chapters": 48,
+      "aliases": [
+        "yeh",
+        "yehezkiel",
+        "hesekiel"
+      ]
     },
     {
       "id": 27,
       "nameId": "Daniel",
       "nameBatak": "Daniel",
       "testament": "PL",
-      "chapters": 12
+      "chapters": 12,
+      "aliases": [
+        "dan",
+        "daniel"
+      ]
     },
     {
       "id": 28,
       "nameId": "Hosea",
       "nameBatak": "Hosea",
       "testament": "PL",
-      "chapters": 14
+      "chapters": 14,
+      "aliases": [
+        "hos",
+        "hosea"
+      ]
     },
     {
       "id": 29,
       "nameId": "Yoel",
       "nameBatak": "Joel",
       "testament": "PL",
-      "chapters": 3
+      "chapters": 3,
+      "aliases": [
+        "yoel",
+        "joel"
+      ]
     },
     {
       "id": 30,
       "nameId": "Amos",
       "nameBatak": "Amos",
       "testament": "PL",
-      "chapters": 9
+      "chapters": 9,
+      "aliases": [
+        "amo",
+        "amos"
+      ]
     },
     {
       "id": 31,
       "nameId": "Obaja",
       "nameBatak": "Obaja",
       "testament": "PL",
-      "chapters": 1
+      "chapters": 1,
+      "aliases": [
+        "oba",
+        "obaja"
+      ]
     },
     {
       "id": 32,
       "nameId": "Yunus",
       "nameBatak": "Jona",
       "testament": "PL",
-      "chapters": 4
+      "chapters": 4,
+      "aliases": [
+        "yun",
+        "yunus",
+        "jona"
+      ]
     },
     {
       "id": 33,
       "nameId": "Mikha",
       "nameBatak": "Mika",
       "testament": "PL",
-      "chapters": 7
+      "chapters": 7,
+      "aliases": [
+        "mik",
+        "mikha",
+        "mika"
+      ]
     },
     {
       "id": 34,
       "nameId": "Nahum",
       "nameBatak": "Nahum",
       "testament": "PL",
-      "chapters": 3
+      "chapters": 3,
+      "aliases": [
+        "nah",
+        "nahum"
+      ]
     },
     {
       "id": 35,
       "nameId": "Habakuk",
       "nameBatak": "Habakuk",
       "testament": "PL",
-      "chapters": 3
+      "chapters": 3,
+      "aliases": [
+        "hab",
+        "habakuk"
+      ]
     },
     {
       "id": 36,
       "nameId": "Zefanya",
       "nameBatak": "Sepania",
       "testament": "PL",
-      "chapters": 3
+      "chapters": 3,
+      "aliases": [
+        "zef",
+        "zefanya",
+        "sepania"
+      ]
     },
     {
       "id": 37,
       "nameId": "Hagai",
       "nameBatak": "Haggai",
       "testament": "PL",
-      "chapters": 2
+      "chapters": 2,
+      "aliases": [
+        "hag",
+        "hagai",
+        "haggai"
+      ]
     },
     {
       "id": 38,
       "nameId": "Zakharia",
       "nameBatak": "Sakaria",
       "testament": "PL",
-      "chapters": 14
+      "chapters": 14,
+      "aliases": [
+        "zak",
+        "zakharia",
+        "sakaria"
+      ]
     },
     {
       "id": 39,
       "nameId": "Maleakhi",
       "nameBatak": "Maleaki",
       "testament": "PL",
-      "chapters": 4
+      "chapters": 4,
+      "aliases": [
+        "mal",
+        "maleakhi",
+        "maleaki"
+      ]
     },
     {
       "id": 40,
       "nameId": "Matius",
       "nameBatak": "Mateus",
       "testament": "PB",
-      "chapters": 28
+      "chapters": 28,
+      "aliases": [
+        "mat",
+        "matius",
+        "mateus"
+      ]
     },
     {
       "id": 41,
       "nameId": "Markus",
       "nameBatak": "Markus",
       "testament": "PB",
-      "chapters": 16
+      "chapters": 16,
+      "aliases": [
+        "mrk",
+        "mar",
+        "markus"
+      ]
     },
     {
       "id": 42,
       "nameId": "Lukas",
       "nameBatak": "Lukas",
       "testament": "PB",
-      "chapters": 24
+      "chapters": 24,
+      "aliases": [
+        "luk",
+        "lukas"
+      ]
     },
     {
       "id": 43,
       "nameId": "Yohanes",
       "nameBatak": "Johannes",
       "testament": "PB",
-      "chapters": 21
+      "chapters": 21,
+      "aliases": [
+        "yoh",
+        "yohanes",
+        "joh",
+        "johannes",
+        "john"
+      ]
     },
     {
       "id": 44,
       "nameId": "Kisah Para Rasul",
       "nameBatak": "Ulaon ni Apostel",
       "testament": "PB",
-      "chapters": 28
+      "chapters": 28,
+      "aliases": [
+        "kis",
+        "kisah",
+        "ulaon",
+        "acts"
+      ]
     },
     {
       "id": 45,
       "nameId": "Roma",
       "nameBatak": "Rom",
       "testament": "PB",
-      "chapters": 16
+      "chapters": 16,
+      "aliases": [
+        "rom",
+        "roma"
+      ]
     },
     {
       "id": 46,
       "nameId": "1 Korintus",
       "nameBatak": "1 Korint",
       "testament": "PB",
-      "chapters": 16
+      "chapters": 16,
+      "aliases": [
+        "1kor",
+        "1 kor",
+        "1 korintus",
+        "1 korint"
+      ]
     },
     {
       "id": 47,
       "nameId": "2 Korintus",
       "nameBatak": "2 Korint",
       "testament": "PB",
-      "chapters": 13
+      "chapters": 13,
+      "aliases": [
+        "2kor",
+        "2 kor",
+        "2 korintus",
+        "2 korint"
+      ]
     },
     {
       "id": 48,
       "nameId": "Galatia",
       "nameBatak": "Galatia",
       "testament": "PB",
-      "chapters": 6
+      "chapters": 6,
+      "aliases": [
+        "gal",
+        "galatia"
+      ]
     },
     {
       "id": 49,
       "nameId": "Efesus",
       "nameBatak": "Epesus",
       "testament": "PB",
-      "chapters": 6
+      "chapters": 6,
+      "aliases": [
+        "ef",
+        "efe",
+        "efesus",
+        "epesus"
+      ]
     },
     {
       "id": 50,
       "nameId": "Filipi",
       "nameBatak": "Pilippi",
       "testament": "PB",
-      "chapters": 4
+      "chapters": 4,
+      "aliases": [
+        "fil",
+        "flp",
+        "filipi",
+        "pilippi"
+      ]
     },
     {
       "id": 51,
       "nameId": "Kolose",
       "nameBatak": "Kolosse",
       "testament": "PB",
-      "chapters": 4
+      "chapters": 4,
+      "aliases": [
+        "kol",
+        "kolose",
+        "kolosse"
+      ]
     },
     {
       "id": 52,
       "nameId": "1 Tesalonika",
       "nameBatak": "1 Tessalonik",
       "testament": "PB",
-      "chapters": 5
+      "chapters": 5,
+      "aliases": [
+        "1tes",
+        "1 tes",
+        "1 tesalonika"
+      ]
     },
     {
       "id": 53,
       "nameId": "2 Tesalonika",
       "nameBatak": "2 Tessalonik",
       "testament": "PB",
-      "chapters": 3
+      "chapters": 3,
+      "aliases": [
+        "2tes",
+        "2 tes",
+        "2 tesalonika"
+      ]
     },
     {
       "id": 54,
       "nameId": "1 Timotius",
       "nameBatak": "1 Timoteus",
       "testament": "PB",
-      "chapters": 6
+      "chapters": 6,
+      "aliases": [
+        "1tim",
+        "1 tim",
+        "1 timotius"
+      ]
     },
     {
       "id": 55,
       "nameId": "2 Timotius",
       "nameBatak": "2 Timoteus",
       "testament": "PB",
-      "chapters": 4
+      "chapters": 4,
+      "aliases": [
+        "2tim",
+        "2 tim",
+        "2 timotius"
+      ]
     },
     {
       "id": 56,
       "nameId": "Titus",
       "nameBatak": "Titus",
       "testament": "PB",
-      "chapters": 3
+      "chapters": 3,
+      "aliases": [
+        "tit",
+        "titus"
+      ]
     },
     {
       "id": 57,
       "nameId": "Filemon",
       "nameBatak": "Pilemon",
       "testament": "PB",
-      "chapters": 1
+      "chapters": 1,
+      "aliases": [
+        "flm",
+        "filemon",
+        "pilemon"
+      ]
     },
     {
       "id": 58,
       "nameId": "Ibrani",
       "nameBatak": "Heber",
       "testament": "PB",
-      "chapters": 13
+      "chapters": 13,
+      "aliases": [
+        "ibr",
+        "ibrani",
+        "heber"
+      ]
     },
     {
       "id": 59,
       "nameId": "Yakobus",
       "nameBatak": "Jakobus",
       "testament": "PB",
-      "chapters": 5
+      "chapters": 5,
+      "aliases": [
+        "yak",
+        "yakobus",
+        "jakobus"
+      ]
     },
     {
       "id": 60,
       "nameId": "1 Petrus",
       "nameBatak": "1 Petrus",
       "testament": "PB",
-      "chapters": 5
+      "chapters": 5,
+      "aliases": [
+        "1pet",
+        "1 pet",
+        "1 petrus"
+      ]
     },
     {
       "id": 61,
       "nameId": "2 Petrus",
       "nameBatak": "2 Petrus",
       "testament": "PB",
-      "chapters": 3
+      "chapters": 3,
+      "aliases": [
+        "2pet",
+        "2 pet",
+        "2 petrus"
+      ]
     },
     {
       "id": 62,
       "nameId": "1 Yohanes",
       "nameBatak": "1 Johannes",
       "testament": "PB",
-      "chapters": 5
+      "chapters": 5,
+      "aliases": [
+        "1yoh",
+        "1 yoh",
+        "1 yohanes",
+        "1 johannes"
+      ]
     },
     {
       "id": 63,
       "nameId": "2 Yohanes",
       "nameBatak": "2 Johannes",
       "testament": "PB",
-      "chapters": 1
+      "chapters": 1,
+      "aliases": [
+        "2yoh",
+        "2 yoh",
+        "2 yohanes",
+        "2 johannes"
+      ]
     },
     {
       "id": 64,
       "nameId": "3 Yohanes",
       "nameBatak": "3 Johannes",
       "testament": "PB",
-      "chapters": 1
+      "chapters": 1,
+      "aliases": [
+        "3yoh",
+        "3 yoh",
+        "3 yohanes",
+        "3 johannes"
+      ]
     },
     {
       "id": 65,
       "nameId": "Yudas",
       "nameBatak": "Judas",
       "testament": "PB",
-      "chapters": 1
+      "chapters": 1,
+      "aliases": [
+        "yud",
+        "yudas",
+        "judas"
+      ]
     },
     {
       "id": 66,
       "nameId": "Wahyu",
       "nameBatak": "Pangungkapon",
       "testament": "PB",
-      "chapters": 22
+      "chapters": 22,
+      "aliases": [
+        "wah",
+        "why",
+        "wahyu",
+        "pangungkapon",
+        "rev"
+      ]
     }
   ],
   "verses": [
@@ -503,6 +840,22 @@
       "tb": "Dan Allah menamai terang itu siang, dan gelap itu malam. Jadilah petang dan jadilah pagi, itulah hari pertama.",
       "tl": "Maka dinamai Allah akan terang itu siang dan akan gelap itu malam. Maka jadilah petang dan jadilah pagi, yaitu hari yang pertama.",
       "bto": "Jadi digoar Debata ma na tiur i arian, jala na holom i digoar borngin. Dung i bot ma ari, torang ma ari muse, i ma ari parjolo."
+    },
+    {
+      "bookId": 1,
+      "chapter": 1,
+      "verse": 27,
+      "tb": "Maka Allah menciptakan manusia itu menurut gambar-Nya, menurut gambar Allah diciptakan-Nya dia; laki-laki dan perempuan diciptakan-Nya mereka.",
+      "tl": "Maka dijadikan Allah akan manusia itu atas peta-Nya sendiri, yaitu atas peta Allah dijadikannya akan dia, laki-laki dan perempuan dijadikannya mereka itu.",
+      "bto": "Jadi ditompa Debata ma jolma i tumiru rupana, rupana ditiru Debata laho manompa ibana, baoa dohot boruboru nasida ditompa."
+    },
+    {
+      "bookId": 1,
+      "chapter": 1,
+      "verse": 31,
+      "tb": "Maka Allah melihat segala yang dijadikan-Nya itu, sungguh amat baik. Jadilah petang dan jadilah pagi, itulah hari keenam.",
+      "tl": "Maka dilihat Allah akan segala sesuatu yang telah dijadikan-Nya itu, sesungguhnya amat baiklah adanya. Maka jadilah petang dan jadilah pagi, yaitu hari yang keenam.",
+      "bto": "Dung i ditilik Debata ma sude na tinompana i, jadi nunga denggan situtu. Dung i bot ma ari, torang ma ari muse, i ma ari paonomhon."
     },
     {
       "bookId": 19,
@@ -553,6 +906,22 @@
       "bto": "Tongon tahe, denggan basa dohot asi ni roha mangihutihut ahu saleleng ahu mangolu, jala dung i mian ma ahu di bagasan joro ni Jahowa salelenglelengna."
     },
     {
+      "bookId": 19,
+      "chapter": 91,
+      "verse": 1,
+      "tb": "Orang yang duduk dalam lindungan Yang Mahatinggi dan bermalam dalam naungan Yang Mahakuasa",
+      "tl": "Adapun orang yang duduk di dalam tempat perlindungan Allah yang Mahatinggi dan yang bermalam di dalam naung Allah yang Mahakuasa,",
+      "bto": "Manang ise na hundul di pangondingan ni Natumimbul i, marborngin do ibana di linggom ni Pargogo na so hatudosan."
+    },
+    {
+      "bookId": 19,
+      "chapter": 91,
+      "verse": 2,
+      "tb": "akan berkata kepada TUHAN: \"Tempat perlindunganku dan kubu pertahananku, Allahku, yang kupercayai.\"",
+      "tl": "ia itu akan berkata kepada Tuhan: Bahwa Engkaulah perlindunganku dan kota bentengku, dan Allahku, yang kuharapi!",
+      "bto": "Ningku ma mandok Jahowa: Haporusanku jala partanobatoanku, Debatangku, na huhaposi!"
+    },
+    {
       "bookId": 20,
       "chapter": 3,
       "verse": 5,
@@ -567,6 +936,30 @@
       "tb": "Akuilah Dia dalam segala lakumu, maka Ia akan meluruskan jalanmu.",
       "tl": "Kenallah akan Dia dalam segala jalanmu, maka Ia kelak membetulkan segala lorongmu.",
       "bto": "Sai Ibana ma tanda di nasa dalanmu, asa Ibana patigor angka dalanmu."
+    },
+    {
+      "bookId": 40,
+      "chapter": 5,
+      "verse": 3,
+      "tb": "Berbahagialah orang yang miskin di hadapan Allah, karena merekalah yang empunya Kerajaan Sorga.",
+      "tl": "Berbahagialah segala orang yang miskin hatinya, karena merekalah yang empunya kerajaan surga.",
+      "bto": "Martua ma na pogos tondi, ai di nasida do harajaon banua ginjang i!"
+    },
+    {
+      "bookId": 40,
+      "chapter": 5,
+      "verse": 14,
+      "tb": "Kamu adalah terang dunia. Kota yang terletak di atas gunung tidak mungkin tersembunyi.",
+      "tl": "Kamulah terang dunia ini. Maka sebuah negeri yang terletak di atas gunung tiada dapat disembunyikan.",
+      "bto": "Hamu do panondang ni portibi on! Ndang tarbahen so tarida huta na di atas dolok."
+    },
+    {
+      "bookId": 40,
+      "chapter": 5,
+      "verse": 16,
+      "tb": "Demikianlah hendaknya terangmu bercahaya di depan orang, supaya mereka melihat perbuatanmu yang baik dan memuliakan Bapamu yang di sorga.",
+      "tl": "Demikianlah juga hendaklah terangmu bercahaya di hadapan sekalian orang, supaya dilihatnya perbuatanmu yang baik, lalu mempermuliakan Bapamu yang di surga.",
+      "bto": "Naeng songon i ma marsinondang panondangmuna di jolo ni halak, asa diida nasida pambahenanmuna na denggan i, gabe dipuji nasida Amamuna na di banua ginjang i."
     },
     {
       "bookId": 43,
@@ -594,6 +987,14 @@
     },
     {
       "bookId": 43,
+      "chapter": 1,
+      "verse": 14,
+      "tb": "Firman itu telah menjadi manusia, dan diam di antara kita, dan kita telah melihat kemuliaan-Nya, yaitu kemuliaan yang diberikan kepada-Nya sebagai Anak Tunggal Bapa, penuh kasih karunia dan kebenaran.",
+      "tl": "Maka Firman itu pun telah menjadi manusia dan diam di antara kita (maka kita ini sudah memandang kemuliaan-Nya, yaitu kemuliaan seperti yang dimiliki oleh Anak Tunggal yang daripada Bapa), penuh dengan anugerah dan kebenaran.",
+      "bto": "Gabe daging ma Hata i jala maringan di tongatonga ni hita on, jadi huida hami ma hasangaponNa, i ma hasangapon ni Anak sasada na sian Ama i, gok asi ni roha dohot hasintongan."
+    },
+    {
+      "bookId": 43,
       "chapter": 3,
       "verse": 16,
       "tb": "Karena begitu besar kasih Allah akan dunia ini, sehingga Ia telah mengaruniakan Anak-Nya yang tunggal, supaya setiap orang yang percaya kepada-Nya tidak binasa, melainkan beroleh hidup yang kekal.",
@@ -609,28 +1010,124 @@
       "bto": "Ai ndang disuru Debata AnakNa i tu portibi on, asa uhumanNa portibi on; naeng paluaonNa portibi on marhite sian Ibana, umbahen na disuru."
     },
     {
-      "bookId": 40,
+      "bookId": 43,
+      "chapter": 5,
+      "verse": 1,
+      "tb": "Sesudah itu ada hari raya orang Yahudi, dan Yesus berangkat ke Yerusalem.",
+      "tl": "Kemudian daripada itu adalah suatu hari raya orang Yahudi, maka naiklah Yesus ke Yerusalem.",
+      "bto": "Dung i adong ma ari raya ni halak Jahudi, jadi nangkok ma Jesus tu Jerusalem."
+    },
+    {
+      "bookId": 43,
+      "chapter": 5,
+      "verse": 2,
+      "tb": "Di Yerusalem dekat Pintu Gerbang Domba ada sebuah kolam, yang dalam bahasa Ibrani disebut Betesda; ada lima serambinya",
+      "tl": "Adalah di Yerusalem dekat pintu gerbang domba sebuah kolam, yang bernama dengan bahasa Ibrani Baithesda, yang berserambi lima.",
+      "bto": "Alai adong ma di Jerusalem, di lambung ni harbangan birubiru sada paridian, na margoar Betesda di hata Heber; lima do sopona."
+    },
+    {
+      "bookId": 43,
       "chapter": 5,
       "verse": 3,
-      "tb": "Berbahagialah orang yang miskin di hadapan Allah, karena merekalah yang empunya Kerajaan Sorga.",
-      "tl": "Berbahagialah segala orang yang miskin hatinya, karena merekalah yang empunya kerajaan surga.",
-      "bto": "Martua ma na pogos tondi, ai di nasida do harajaon banua ginjang i!"
+      "tb": "dan di serambi-serambi itu berbaring sejumlah besar orang sakit: orang-orang buta, orang-orang timpang dan orang-orang lumpuh, yang menantikan goncangan air kolam itu.",
+      "tl": "Di dalam serambi itu terlantarlah amat banyak orang sakit, yaitu orang buta, dan orang timpang, dan orang yang layuh anggotanya, yang menantikan goncangan air itu.",
+      "bto": "Di angka i do modom mansai torop angka na marsahit: na mapitung, na pangpang, na mate salpu, angka na paimaimahon manggunsang aek i."
     },
     {
-      "bookId": 40,
+      "bookId": 43,
       "chapter": 5,
-      "verse": 14,
-      "tb": "Kamu adalah terang dunia. Kota yang terletak di atas gunung tidak mungkin tersembunyi.",
-      "tl": "Kamulah terang dunia ini. Maka sebuah negeri yang terletak di atas gunung tiada dapat disembunyikan.",
-      "bto": "Hamu do panondang ni portibi on! Ndang tarbahen so tarida huta na di atas dolok."
+      "verse": 4,
+      "tb": "Sebab sewaktu-waktu turun malaikat Tuhan ke kolam itu dan menggoncangkan air itu; barangsiapa yang terdahulu masuk ke dalamnya sesudah goncangan air itu, menjadi sembuh, apapun juga penyakitnya.",
+      "tl": "Karena pada suatu ketika turunlah malaikat ke dalam kolam itu mengocakkan airnya; maka barangsiapa yang dahulu turun ke dalam kolam itu setelah airnya dikocakkan, ia pun sembuhlah dari barang apa pun penyakit yang diidapinya.",
+      "bto": "Ai sipata do tuat surusuruan tu paridian i manggunsang aek i; asa na parjolo bongot tusi dung gungsang aek i, i do na malum, manang dia pe sahitna."
     },
     {
-      "bookId": 40,
+      "bookId": 43,
       "chapter": 5,
-      "verse": 16,
-      "tb": "Demikianlah hendaknya terangmu bercahaya di depan orang, supaya mereka melihat perbuatanmu yang baik dan memuliakan Bapamu yang di sorga.",
-      "tl": "Demikianlah juga hendaklah terangmu bercahaya di hadapan sekalian orang, supaya dilihatnya perbuatanmu yang baik, lalu mempermuliakan Bapamu yang di surga.",
-      "bto": "Naeng songon i ma marsinondang panondangmuna di jolo ni halak, asa diida nasida pambahenanmuna na denggan i, gabe dipuji nasida Amamuna na di banua ginjang i."
+      "verse": 5,
+      "tb": "Di situ ada seorang yang sudah tiga puluh delapan tahun lamanya sakit.",
+      "tl": "Adalah di situ seorang yang sudah tiga puluh delapan tahun lamanya sakit.",
+      "bto": "Jadi adong ma disi sahalak, naung tolupulu ualu taon lelengna marsahit."
+    },
+    {
+      "bookId": 43,
+      "chapter": 5,
+      "verse": 6,
+      "tb": "Ketika Yesus melihat orang itu berbaring di situ dan karena Ia tahu, bahwa ia telah lama dalam keadaan itu, berkatalah Ia kepadanya: \"Maukah engkau sembuh?\"",
+      "tl": "Apabila Yesus melihat dia terbaring di situ, serta diketahui-Nya bahwa ia telah lama demikian halnya, berkatalah Ia kepadanya: \"Maukah engkau sembuh?\"",
+      "bto": "Diida Jesus ma ibana modom disi, jala diboto naung leleng ibana songon i, gabe didok ma tu ibana: Naeng malum do roham?"
+    },
+    {
+      "bookId": 43,
+      "chapter": 5,
+      "verse": 7,
+      "tb": "Jawab orang sakit itu kepada-Nya: \"Tuhan, tidak ada orang yang menurunkan aku ke dalam kolam itu apabila airnya mulai goncang, dan sementara aku menuju ke kolam itu, orang lain sudah turun mendahului aku.\"",
+      "tl": "Maka sahut orang sakit itu kepada-Nya: \"Ya Tuhan, tiada seorang pun bagi hamba akan menurunkan hamba ke dalam kolam itu apabila airnya dikocakkan; melainkan sementara hamba lagi berjalan, orang lain sudah turun dahulu daripada hamba.\"",
+      "bto": "Dung i didok na marsahit i ma mangalusi Ibana: Ndang adong jolma na mandabuhon ahu tu paridian i, molo gungsang aek i; alai di na ro i ahu, nunga dijoloani na asing ahu tuat."
+    },
+    {
+      "bookId": 43,
+      "chapter": 5,
+      "verse": 8,
+      "tb": "Kata Yesus kepadanya: \"Bangunlah, angkatlah tilammu dan berjalanlah.\"",
+      "tl": "Maka kata Yesus kepadanya: \"Bangunlah engkau, angkatlah tempat tidurmu, lalu berjalanlah!\"",
+      "bto": "Dung i didok Jesus ma tu ibana: Hehe ma ho, hindat ma lagem, mardalan ma ho!"
+    },
+    {
+      "bookId": 43,
+      "chapter": 5,
+      "verse": 9,
+      "tb": "Dan pada saat itu juga sembuhlah orang itu lalu ia mengangkat tilamnya dan berjalan. Tetapi hari itu hari Sabat.",
+      "tl": "Pada ketika itu juga sembuhlah orang itu, lalu diangkatnya tempat tidurnya serta berjalan. Maka hari itu adalah hari Sabbat.",
+      "bto": "Jadi pintor malum ma jolma i, dihindat ma lagena, dung i mardalan ma. Alai ari Sabbat do na sadari i."
+    },
+    {
+      "bookId": 43,
+      "chapter": 5,
+      "verse": 24,
+      "tb": "Aku berkata kepadamu: Sesungguhnya barangsiapa mendengar perkataan-Ku dan percaya kepada Dia yang mengutus Aku, ia mempunyai hidup yang kekal dan tidak turut dihukum, sebab ia sudah pindah dari dalam maut ke dalam hidup.",
+      "tl": "Sesungguh-sungguhnya Aku berkata kepadamu: Barangsiapa yang mendengar perkataan-Ku serta percaya akan Dia yang menyuruhkan Aku, ialah yang beroleh hidup yang kekal, dan tiada ia masuk ke dalam hukuman, melainkan ia sudah berpindah daripada mati kepada hidup.",
+      "bto": "Na tutu situtu do na Hudok on tu hamu: Manang ise na tumangihon hatangKi jala porsea di na marsuru Ahu, nunga sahat tu ibana hangoluan na salelenglelengna; ndang pola be ibana tu paruhuman, nunga taripar ibana sian hamatean tu hangoluan."
+    },
+    {
+      "bookId": 43,
+      "chapter": 14,
+      "verse": 1,
+      "tb": "\"Janganlah gelisah hatimu; percayalah kepada Allah, percayalah juga kepada-Ku.",
+      "tl": "\"Janganlah susah hatimu; percayalah kamu akan Allah, dan percayalah akan Daku juga.",
+      "bto": "Unang ma bonsa rohamuna! Porsea ma hamu di Debata, jala porsea ma hamu di Ahu!"
+    },
+    {
+      "bookId": 43,
+      "chapter": 14,
+      "verse": 6,
+      "tb": "Kata Yesus kepadanya: \"Akulah jalan dan kebenaran dan hidup. Tidak ada seorangpun yang datang kepada Bapa, kalau tidak melalui Aku.",
+      "tl": "Maka kata Yesus kepadanya: \"Akulah jalan, dan kebenaran, dan hidup; seorang pun tiada sampai kepada Bapa, melainkan dengan jalan Aku.",
+      "bto": "Gabe didok Jesus ma tu ibana: Ahu do dalan i dohot hasintongan dohot hangoluan. Ndang adong na sahat tu Ama i, ia so marhite sian Ahu."
+    },
+    {
+      "bookId": 43,
+      "chapter": 14,
+      "verse": 27,
+      "tb": "Damai sejahtera Kutinggalkan bagimu. Damai sejahtera-Ku Kuberikan kepadamu, dan apa yang Kuberikan tidak seperti yang diberikan oleh dunia kepadamu. Janganlah gelisah dan gentar hatimu.",
+      "tl": "Sejahtera Kutinggalkan bagimu, sejahtera-Ku sendiri Kuberi kepadamu; bukannya seperti dunia ini memberi Aku memberi kepadamu. Janganlah susah hatimu dan janganlah takut.",
+      "bto": "Dame do Hutinggalhon di hamu; dame na di Ahu, i do Hulehon di hamu. Ndang songon pangalehon ni portibi on pangalehonKu di hamu. Unang ma bonsa rohamuna, jala unang mabiar!"
+    },
+    {
+      "bookId": 43,
+      "chapter": 21,
+      "verse": 15,
+      "tb": "Sesudah sarapan Yesus berkata kepada Simon Petrus: \"Simon, anak Yohanes, apakah engkau mengasihi Aku lebih dari pada mereka ini?\" Jawab Petrus kepada-Nya: \"Benar Tuhan, Engkau tahu, bahwa aku mengasihi Engkau.\" Kata Yesus kepadanya: \"Gembalakanlah domba-domba-Ku.\"",
+      "tl": "Setelah sudah mereka itu makan pagi, maka kata Yesus kepada Simon Petrus: \"Hai Simon anak Yahya, adakah engkau mengasihi Aku terlebih daripada segala orang ini?\" Maka katanya kepada-Nya: \"Ya Tuhan, Tuhan mengetahui bahwa hamba mengasihi Tuhan.\" Maka kata Yesus kepadanya: \"Peliharakanlah segala anak domba-Ku.\"",
+      "bto": "Asa dung mangan nasida, didok Jesus ma tu si Simon Petrus: Ale Simon, anak ni si Jonas, humolong do roham di Ahu sian angka on? Jadi didok ma tu Ibana: Olo, Tuhan; diboto Ho do na holong rohangku di Ho! Jadi didok Jesus ma tu ibana: Parmahani ma angka anak ni birubirungKu!"
+    },
+    {
+      "bookId": 43,
+      "chapter": 21,
+      "verse": 25,
+      "tb": "Masih banyak hal-hal lain lagi yang diperbuat oleh Yesus, tetapi jikalau semuanya itu harus dituliskan satu per satu, maka agaknya dunia ini tidak dapat memuat semua kitab yang harus ditulis itu.",
+      "tl": "Maka banyak lagi perkara lain-lain yang diperbuat oleh Yesus; jikalau sekiranya semuanya itu disuratkan satu-satu, pada sangkaku tiada termuat di dalam dunia ini segala kitab yang akan disuratkan itu.",
+      "bto": "Alai tung mansai godang dope na asing na pinatupa ni Jesus; aut sinurathon sasudena i sada-sada, ra ndang siat di portibi on angka buku na sinurathon i."
     },
     {
       "bookId": 45,
@@ -647,6 +1144,22 @@
       "tb": "Sebab itu apakah yang akan kita katakan tentang semuanya itu? Jika Allah di pihak kita, siapakah yang akan melawan kita?",
       "tl": "Apakah lagi hendak kita katakan akan hal ini? Jikalau Allah di pihak kita, siapakah lawan kita?",
       "bto": "Antong, dia ma dohononta taringot tusi? Molo Debata donganta, ise ma alonta?"
+    },
+    {
+      "bookId": 45,
+      "chapter": 8,
+      "verse": 38,
+      "tb": "Sebab aku yakin, bahwa baik maut, maupun hidup, baik malaikat-malaikat, maupun pemerintah-pemerintah, baik yang ada sekarang, maupun yang akan datang,",
+      "tl": "Karena aku yakin, bahwa baik maut atau hidup, atau malaikat atau segala penghulu, atau perkara yang ada sekarang, atau yang akan datang, atau segala kuasa,",
+      "bto": "Ai gomos do dihaporseai rohangku: Ndang tarbahen hamatean manang hangoluan, nang angka surusuruan, nang angka harajaon, nang na masa nuaeng, nang na naeng ro, nang angka hagogoon,"
+    },
+    {
+      "bookId": 45,
+      "chapter": 8,
+      "verse": 39,
+      "tb": "atau kuasa-kuasa, baik yang di atas, maupun yang di bawah, ataupun sesuatu makhluk lain, tidak akan dapat memisahkan kita dari kasih Allah, yang ada dalam Kristus Yesus, Tuhan kita.",
+      "tl": "atau yang di atas atau yang di bawah, atau barang sesuatu makhluk yang lain pun tiada akan dapat menceraikan kita daripada kasih Allah yang di dalam Kristus Yesus, Tuhan kita.",
+      "bto": "manang na di ginjang, manang na di toru, manang dia pe na tinompa, ndang tarbahen i manirang hita sian holong ni roha ni Debata, na di bagasan Kristus Jesus, Tuhanta i."
     },
     {
       "bookId": 46,
@@ -675,10 +1188,26 @@
     {
       "bookId": 50,
       "chapter": 4,
+      "verse": 7,
+      "tb": "Damai sejahtera Allah, yang melampaui segala akal, akan memelihara hati dan pikiranmu dalam Kristus Yesus.",
+      "tl": "Maka sejahtera Allah yang melebihi segala akal itu akan memelihara hatimu dan pikiranmu di dalam Kristus Yesus.",
+      "bto": "Jala dame ni Debata na sumurung sian saluhut roha, i ma mangaramoti angka ateatemuna dohot pingkiranmuna di bagasan Kristus Jesus!"
+    },
+    {
+      "bookId": 50,
+      "chapter": 4,
       "verse": 13,
       "tb": "Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku.",
       "tl": "Segala perkara dapat aku menanggung di dalam Dia yang menguatkan daku.",
       "bto": "Saluhutna do tarpatupa ahu marhitehite Ibana, na margogoihon ahu!"
+    },
+    {
+      "bookId": 66,
+      "chapter": 21,
+      "verse": 4,
+      "tb": "Dan Ia akan menghapus segala air mata dari mata mereka, dan maut tidak akan ada lagi; tidak akan ada lagi perkabungan, atau ratap tangis, atau dukacita, sebab segala sesuatu yang lama itu telah berlalu.",
+      "tl": "Maka Allah akan menyapu segala air mata daripada mata mereka itu, dan maut pun tiada akan ada lagi, dan segala dukacita atau ratap tangis atau kesakitan pun tiada akan ada lagi, karena segala perkara yang dahulu itu sudah lenyap.",
+      "bto": "Jadi apusanNa ma nasa iluilu sian matanasida: Ndang adong be hamatean nang arsak ni roha; nang anggukangguk, nang na hansit, ndang adong be disi; ai nunga salpu na parjolo i."
     }
   ]
 }

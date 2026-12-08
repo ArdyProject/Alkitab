@@ -32,6 +32,7 @@ data class MarkedVerseEntity(
     val translation: String,
     val verseText: String,
     val note: String = "",
+    val colorHex: Long = 0L, // 0L = ikut warna tema; >0 = warna stabilo 1-klik
     val markedAt: Long
 )
 
@@ -61,5 +62,6 @@ data class BookMeta(
     val nameId: String,
     val nameBatak: String,
     val testament: String,
-    val chapters: Int
+    val chapters: Int,
+    val aliases: List<String> = emptyList()
 )

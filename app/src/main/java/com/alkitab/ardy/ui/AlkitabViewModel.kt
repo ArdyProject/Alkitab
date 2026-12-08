@@ -19,13 +19,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 enum class AlkitabTab {
     READER,
-    MARKED,
-    HISTORY,
+    BOOKMARKS,
     LANGUAGES,
     SETTINGS
 }
@@ -34,6 +34,21 @@ data class CustomThemeState(
     val bgColorHex: Long,
     val textColorHex: Long,
     val highlightColorHex: Long
+)
+
+data class ParsedSearchTarget(
+    val bookId: Int,
+    val bookName: String,
+    val chapter: Int,
+    val verse: Int
+)
+
+data class LastReadMarker(
+    val bookId: Int,
+    val bookName: String,
+    val chapter: Int,
+    val verse: Int,
+    val translation: String
 )
 
 class AlkitabViewModel(application: Application) : AndroidViewModel(application) {
@@ -59,6 +74,25 @@ class AlkitabViewModel(application: Application) : AndroidViewModel(application)
 
     private val _chapter = MutableStateFlow(prefs.lastChapter)
     val chapter: StateFlow<Int> = _chapter.asStateFlow()
+
+    private val _targetScrollVerse = MutableStateFlow<Pair<Int, Int>?>(
+        prefs.lastChapter to prefs.lastVerse
+    )
+    val targetScrollVerse: StateFlow<Pair<Int, Int>?> = _targetScrollVerse.asStateFlow()
+
+    private val _searchQuery = MutableStateFlow("")
+    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
+
+    private val _lastReadMarker = MutableStateFlow(
+        LastReadMarker(
+            bookId = prefs.lastMarkedBookId,
+            bookName = "Kitab ${prefs.lastMarkedBookId}",
+            chapter = prefs.lastMarkedChapter,
+            verse = prefs.lastMarkedVerse,
+            translation = prefs.lastMarkedTranslation
+        )
+    )
+    val lastReadMarker: StateFlow<LastReadMarker> = _lastReadMarker.asStateFlow()
 
     private val _fontSizeSp = MutableStateFlow(prefs.fontSizeSp)
     val fontSizeSp: StateFlow<Float> = _fontSizeSp.asStateFlow()
@@ -95,15 +129,31 @@ class AlkitabViewModel(application: Application) : AndroidViewModel(application)
 
     init {
         viewModelScope.launch {
-            _books.value = repository.ensureSeeded()
+            val loaded = repository.ensureSeeded()
+            _books.value = loaded
+            _lastReadMarker.value = _lastReadMarker.value.copy(
+                bookName = currentBookName(prefs.lastMarkedBookId, prefs.lastMarkedTranslation)
+            )
         }
     }
 
+    // Memuat SELURUH pasal & ayat dalam 1 kitab penuh agar bisa scroll sampai habis
     @OptIn(ExperimentalCoroutinesApi::class)
-    val verses: StateFlow<List<VerseEntity>> = combine(_translation, _bookId, _chapter) { tr, b, ch ->
-        Triple(tr, b, ch)
-    }.flatMapLatest { (tr, b, ch) ->
-        repository.observeChapterVerses(tr, b, ch)
+    val bookVerses: StateFlow<List<VerseEntity>> = combine(_translation, _bookId) { tr, b ->
+        tr to b
+    }.flatMapLatest { (tr, b) ->
+        repository.observeBookVerses(tr, b)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val searchResults: StateFlow<List<VerseEntity>> = combine(_translation, _searchQuery) { tr, q ->
+        tr to q.trim()
+    }.flatMapLatest { (tr, q) ->
+        if (q.length < 2 || parseSearchQuery(q) != null) {
+            flowOf(emptyList())
+        } else {
+            repository.searchVerses(tr, q)
+        }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -130,18 +180,69 @@ class AlkitabViewModel(application: Application) : AndroidViewModel(application)
     fun selectTranslation(code: String) {
         _translation.value = code
         prefs.lastTranslation = code
+        _targetScrollVerse.value = _chapter.value to prefs.lastVerse
         recordCurrentToHistory()
     }
 
-    fun openPassage(newBookId: Int, newChapter: Int, newTranslation: String = _translation.value) {
+    fun updateSearchQuery(query: String) {
+        _searchQuery.value = query
+    }
+
+    fun parseSearchQuery(raw: String): ParsedSearchTarget? {
+        val cleaned = raw.trim().lowercase().replace(Regex("\\s+"), " ")
+        if (cleaned.isEmpty()) return null
+
+        val match = Regex("^(.+?)\\s+(\\d+)(?:[:.\\s]+(\\d+))?$").find(cleaned)
+        val bookPart = (match?.groupValues?.getOrNull(1) ?: cleaned).trim()
+        val ch = match?.groupValues?.getOrNull(2)?.toIntOrNull() ?: 1
+        val vs = match?.groupValues?.getOrNull(3)?.toIntOrNull() ?: 1
+
+        val book = _books.value.find { b ->
+            b.nameId.lowercase().startsWith(bookPart) ||
+                b.nameBatak.lowercase().startsWith(bookPart) ||
+                b.aliases.any { alias -> alias == bookPart || alias.startsWith(bookPart) }
+        } ?: return null
+
+        return ParsedSearchTarget(
+            bookId = book.id,
+            bookName = if (_translation.value == "BTO") book.nameBatak else book.nameId,
+            chapter = ch.coerceIn(1, book.chapters),
+            verse = vs.coerceAtLeast(1)
+        )
+    }
+
+    fun executeSearchJump(): Boolean {
+        val target = parseSearchQuery(_searchQuery.value) ?: return false
+        openPassage(target.bookId, target.chapter, _translation.value, target.verse)
+        _searchQuery.value = ""
+        return true
+    }
+
+    fun openPassage(
+        newBookId: Int,
+        newChapter: Int,
+        newTranslation: String = _translation.value,
+        targetVerse: Int = 1
+    ) {
         _bookId.value = newBookId
         _chapter.value = newChapter
         _translation.value = newTranslation
+        _targetScrollVerse.value = newChapter to targetVerse
         prefs.lastBookId = newBookId
         prefs.lastChapter = newChapter
+        prefs.lastVerse = targetVerse
         prefs.lastTranslation = newTranslation
         selectTab(AlkitabTab.READER)
         recordCurrentToHistory()
+    }
+
+    fun consumeScrollTarget() {
+        _targetScrollVerse.value = null
+    }
+
+    fun jumpToLastReadMarker() {
+        val m = _lastReadMarker.value
+        openPassage(m.bookId, m.chapter, m.translation, m.verse)
     }
 
     private fun recordCurrentToHistory() {
@@ -181,16 +282,53 @@ class AlkitabViewModel(application: Application) : AndroidViewModel(application)
         prefs.highlightColorHex = next.highlightColorHex
     }
 
-    fun toggleUnderlineVerse(verse: VerseEntity, alreadyMarked: Boolean, note: String = "") {
+    // 1-klik langsung menandai, mewarnai, & simpan sebagai posisi terakhir dibaca
+    fun quickMarkVerse(verse: VerseEntity, colorHex: Long = _themeState.value.highlightColorHex, alreadyMarked: Boolean = false) {
         val bookName = currentBookName(verse.bookId, verse.translation)
+        prefs.lastMarkedBookId = verse.bookId
+        prefs.lastMarkedChapter = verse.chapter
+        prefs.lastMarkedVerse = verse.verse
+        prefs.lastMarkedTranslation = verse.translation
+        _lastReadMarker.value = LastReadMarker(
+            bookId = verse.bookId,
+            bookName = bookName,
+            chapter = verse.chapter,
+            verse = verse.verse,
+            translation = verse.translation
+        )
         viewModelScope.launch {
-            repository.toggleMarkVerse(verse, bookName, alreadyMarked, note)
+            repository.toggleMarkVerse(
+                verse = verse,
+                bookName = bookName,
+                alreadyMarked = alreadyMarked,
+                note = "",
+                colorHex = if (alreadyMarked) 0L else colorHex
+            )
         }
     }
 
-    fun saveVerseNote(marked: MarkedVerseEntity, note: String) {
+    fun toggleUnderlineVerse(
+        verse: VerseEntity,
+        alreadyMarked: Boolean,
+        note: String = "",
+        colorHex: Long = _themeState.value.highlightColorHex
+    ) {
+        val bookName = currentBookName(verse.bookId, verse.translation)
+        if (!alreadyMarked || note.isNotEmpty()) {
+            prefs.lastMarkedBookId = verse.bookId
+            prefs.lastMarkedChapter = verse.chapter
+            prefs.lastMarkedVerse = verse.verse
+            prefs.lastMarkedTranslation = verse.translation
+            _lastReadMarker.value = LastReadMarker(
+                bookId = verse.bookId,
+                bookName = bookName,
+                chapter = verse.chapter,
+                verse = verse.verse,
+                translation = verse.translation
+            )
+        }
         viewModelScope.launch {
-            repository.updateVerseNote(marked, note)
+            repository.toggleMarkVerse(verse, bookName, alreadyMarked, note, colorHex)
         }
     }
 

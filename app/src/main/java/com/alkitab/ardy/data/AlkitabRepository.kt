@@ -22,6 +22,10 @@ class AlkitabRepository(
     val readingHistory: Flow<List<HistoryEntity>> = dao.observeHistory()
     val translationPacks: Flow<List<TranslationPackEntity>> = dao.observeTranslationPacks()
 
+    fun observeBookVerses(translation: String, bookId: Int): Flow<List<VerseEntity>> {
+        return dao.observeBookVerses(translation, bookId)
+    }
+
     fun observeChapterVerses(translation: String, bookId: Int, chapter: Int): Flow<List<VerseEntity>> {
         return dao.observeChapterVerses(translation, bookId, chapter)
     }
@@ -42,21 +46,30 @@ class AlkitabRepository(
         val books = buildList {
             for (i in 0 until booksArray.length()) {
                 val obj = booksArray.getJSONObject(i)
+                val aliasesArr = obj.optJSONArray("aliases")
+                val aliasesList = buildList {
+                    if (aliasesArr != null) {
+                        for (j in 0 until aliasesArr.length()) {
+                            add(aliasesArr.getString(j))
+                        }
+                    }
+                }
                 add(
                     BookMeta(
                         id = obj.getInt("id"),
                         nameId = obj.getString("nameId"),
                         nameBatak = obj.getString("nameBatak"),
                         testament = obj.getString("testament"),
-                        chapters = obj.getInt("chapters")
+                        chapters = obj.getInt("chapters"),
+                        aliases = aliasesList
                     )
                 )
             }
         }
         cachedBooks = books
 
-        if (dao.countVerses() == 0) {
-            val versesArray = root.getJSONArray("verses")
+        val versesArray = root.getJSONArray("verses")
+        if (dao.countVerses() < versesArray.length() * 3) {
             val entities = mutableListOf<VerseEntity>()
             for (i in 0 until versesArray.length()) {
                 val obj = versesArray.getJSONObject(i)
@@ -92,10 +105,11 @@ class AlkitabRepository(
         verse: VerseEntity,
         bookName: String,
         alreadyMarked: Boolean,
-        note: String = ""
+        note: String = "",
+        colorHex: Long = 0L
     ) {
         val key = "${verse.bookId}:${verse.chapter}:${verse.verse}"
-        if (alreadyMarked && note.isEmpty()) {
+        if (alreadyMarked && note.isEmpty() && colorHex == 0L) {
             dao.deleteMarkedVerse(key)
         } else {
             dao.upsertMarkedVerse(
@@ -108,6 +122,7 @@ class AlkitabRepository(
                     translation = verse.translation,
                     verseText = verse.text,
                     note = note,
+                    colorHex = colorHex,
                     markedAt = System.currentTimeMillis()
                 )
             )

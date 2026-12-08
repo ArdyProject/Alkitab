@@ -40,33 +40,33 @@ private data class TutorialStep(
 
 private val TUTORIAL_STEPS = listOf(
     TutorialStep(
-        uiTarget = "Bar Atas · Pemilih Terjemahan",
-        title = "1. Pilih 3 Terjemahan Offline",
-        description = "Ketuk chip TB (Terjemahan Baru), TL (Terjemahan Lama), atau BTO (Bahasa Batak Toba) di bar atas untuk berganti bahasa secara instan tanpa internet.",
+        uiTarget = "Kolom Cari Cepat · Atas Layar",
+        title = "1. Ketik untuk Cari Ayat & Kitab",
+        description = "Ketik langsung seperti 'Yoh 5:5', 'Maz 23', atau kata kunci 'kasih'. Aplikasi langsung melompat ke ayat tersebut dan menampilkan kitab hingga habis.",
         alignTop = true
     ),
     TutorialStep(
-        uiTarget = "Bar Atas · Pemilih Kitab & Pasal",
-        title = "2. Navigasi 66 Kitab & Pasal",
-        description = "Ketuk nama Kitab & Pasal di kanan atas untuk memilih Perjanjian Lama, Perjanjian Baru, atau langsung melompat ke pasal tertentu.",
+        uiTarget = "Pemilih Terjemahan · Bar Atas",
+        title = "2. 3 Bahasa Offline Instan",
+        description = "Ketuk TB (Indonesia Baru), TL (Indonesia Lama), atau BTO (Batak Toba) kapan saja tanpa internet.",
         alignTop = true
     ),
     TutorialStep(
-        uiTarget = "Area Baca Ayat · Tengah Layar",
-        title = "3. Gestur 2 Jari Perbesar Huruf",
-        description = "Cubit layar dengan 2 jari (pinch-to-zoom) pada area ayat untuk memperbesar atau memperkecil ukuran font sesuai kenyamanan mata Anda.",
+        uiTarget = "Tombol Penanda di Kanan Ayat",
+        title = "3. Sekali Klik Tandai & Warnai",
+        description = "Tekan tombol penanda di kanan ayat untuk langsung mewarnai & menyimpannya sebagai 'Terakhir Dibaca', atau ketuk ayat untuk pilih warna stabilo + catatan.",
         alignTop = false
     ),
     TutorialStep(
-        uiTarget = "Ketuk Ayat Mana Saja",
-        title = "4. Garis Bawahi Ayat Agar Diingat",
-        description = "Ketuk ayat yang berkesan untuk memberi garis bawah berwarna, menambahkan catatan doa/renungan, dan menyimpannya di tab Ditandai.",
+        uiTarget = "Layar Baca · Cubitan 2 Jari",
+        title = "4. Scroll Sampai Habis & Zoom 2 Jari",
+        description = "Semua pasal dalam 1 kitab tampil bersambung dalam 1 layar scroll. Cubit dengan 2 jari untuk memperbesar atau memperkecil ukuran huruf.",
         alignTop = false
     ),
     TutorialStep(
-        uiTarget = "Menu Bawah · Riwayat, Bahasa & Setelan",
-        title = "5. Tema Kustom, Bahasa & Pengingat",
-        description = "Atur warna background, teks, dan warna garis bawah sesuka hati di Setelan. Anda juga bisa mengunduh bahasa tambahan, melihat Riwayat, dan menyalakan Pengingat Baca harian.",
+        uiTarget = "Menu Bawah · Bahasa & Setelan",
+        title = "5. Tema 3 Warna, Unduh Bahasa & Pengingat",
+        description = "Ubah warna background, teks, dan warna stabilo sesuka hati, unduh bahasa tambahan, serta aktifkan pengingat baca Alkitab harian.",
         alignTop = false
     )
 )
@@ -79,7 +79,7 @@ fun TutorialOverlay(onFinish: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.72f))
+            .background(Color.Black.copy(alpha = 0.68f))
             .padding(20.dp),
         contentAlignment = if (step.alignTop) Alignment.TopCenter else Alignment.BottomCenter
     ) {

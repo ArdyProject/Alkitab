@@ -23,6 +23,16 @@ interface AlkitabDao {
         SELECT * FROM verses
         WHERE translation = :translation
           AND bookId = :bookId
+        ORDER BY chapter ASC, verse ASC
+        """
+    )
+    fun observeBookVerses(translation: String, bookId: Int): Flow<List<VerseEntity>>
+
+    @Query(
+        """
+        SELECT * FROM verses
+        WHERE translation = :translation
+          AND bookId = :bookId
           AND chapter = :chapter
         ORDER BY verse ASC
         """

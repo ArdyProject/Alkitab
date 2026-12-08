@@ -20,8 +20,29 @@ class PreferencesStore(context: Context) {
         set(value) = prefs.edit().putInt("last_book_id", value).apply()
 
     var lastChapter: Int
-        get() = prefs.getInt("last_chapter", 3)
+        get() = prefs.getInt("last_chapter", 1)
         set(value) = prefs.edit().putInt("last_chapter", value).apply()
+
+    var lastVerse: Int
+        get() = prefs.getInt("last_verse", 1)
+        set(value) = prefs.edit().putInt("last_verse", value).apply()
+
+    // Penanda cepat 1-klik: Terakhir Dibaca agar tidak lupa
+    var lastMarkedBookId: Int
+        get() = prefs.getInt("last_marked_book_id", 43)
+        set(value) = prefs.edit().putInt("last_marked_book_id", value).apply()
+
+    var lastMarkedChapter: Int
+        get() = prefs.getInt("last_marked_chapter", 5)
+        set(value) = prefs.edit().putInt("last_marked_chapter", value).apply()
+
+    var lastMarkedVerse: Int
+        get() = prefs.getInt("last_marked_verse", 5)
+        set(value) = prefs.edit().putInt("last_marked_verse", value).apply()
+
+    var lastMarkedTranslation: String
+        get() = prefs.getString("last_marked_translation", "TB") ?: "TB"
+        set(value) = prefs.edit().putString("last_marked_translation", value).apply()
 
     // Ukuran Font (diatur via gesture 2 jari)
     var fontSizeSp: Float
