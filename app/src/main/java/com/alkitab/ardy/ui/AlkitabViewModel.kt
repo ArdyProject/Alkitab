@@ -121,6 +121,9 @@ class AlkitabViewModel(application: Application) : AndroidViewModel(application)
     private val _reminderMessage = MutableStateFlow(prefs.reminderMessage)
     val reminderMessage: StateFlow<String> = _reminderMessage.asStateFlow()
 
+    private val _isSeedingDb = MutableStateFlow(true)
+    val isSeedingDb: StateFlow<Boolean> = _isSeedingDb.asStateFlow()
+
     private val _downloadingCode = MutableStateFlow<String?>(null)
     val downloadingCode: StateFlow<String?> = _downloadingCode.asStateFlow()
 
@@ -129,11 +132,16 @@ class AlkitabViewModel(application: Application) : AndroidViewModel(application)
 
     init {
         viewModelScope.launch {
-            val loaded = repository.ensureSeeded()
-            _books.value = loaded
-            _lastReadMarker.value = _lastReadMarker.value.copy(
-                bookName = currentBookName(prefs.lastMarkedBookId, prefs.lastMarkedTranslation)
-            )
+            _isSeedingDb.value = true
+            try {
+                val loaded = repository.ensureSeeded()
+                _books.value = loaded
+                _lastReadMarker.value = _lastReadMarker.value.copy(
+                    bookName = currentBookName(prefs.lastMarkedBookId, prefs.lastMarkedTranslation)
+                )
+            } finally {
+                _isSeedingDb.value = false
+            }
         }
     }
 

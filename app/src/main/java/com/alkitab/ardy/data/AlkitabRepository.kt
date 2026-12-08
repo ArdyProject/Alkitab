@@ -2,6 +2,8 @@ package com.alkitab.ardy.data
 
 import android.content.Context
 import android.net.Uri
+import android.util.JsonReader
+import android.util.JsonToken
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
@@ -10,6 +12,7 @@ import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.HttpURLConnection
 import java.net.URL
+import java.nio.charset.StandardCharsets
 
 class AlkitabRepository(
     private val context: Context,
@@ -39,55 +42,95 @@ class AlkitabRepository(
     }
 
     suspend fun ensureSeeded(): List<BookMeta> = withContext(Dispatchers.IO) {
-        val raw = context.assets.open("alkitab_seed.json").bufferedReader().use { it.readText() }
-        val root = JSONObject(raw)
+        if (cachedBooks.isNotEmpty() && dao.countVerses() >= 30000) {
+            return@withContext cachedBooks
+        }
 
-        val booksArray = root.getJSONArray("books")
-        val books = buildList {
-            for (i in 0 until booksArray.length()) {
-                val obj = booksArray.getJSONObject(i)
-                val aliasesArr = obj.optJSONArray("aliases")
-                val aliasesList = buildList {
-                    if (aliasesArr != null) {
-                        for (j in 0 until aliasesArr.length()) {
-                            add(aliasesArr.getString(j))
+        val books = mutableListOf<BookMeta>()
+        val needInsertVerses = dao.countVerses() < 30000
+        val batch = ArrayList<VerseEntity>(2500)
+        var tbCount = 0
+        var tlCount = 0
+        var btoCount = 0
+
+        context.assets.open("alkitab_seed.json").use { stream ->
+            JsonReader(InputStreamReader(stream, StandardCharsets.UTF_8)).use { reader ->
+                reader.beginObject()
+                while (reader.hasNext()) {
+                    when (reader.nextName()) {
+                        "books" -> {
+                            reader.beginArray()
+                            while (reader.hasNext()) {
+                                books.add(readBookMeta(reader))
+                            }
+                            reader.endArray()
                         }
+                        "verses" -> {
+                            if (!needInsertVerses) {
+                                reader.skipValue()
+                            } else {
+                                reader.beginArray()
+                                while (reader.hasNext()) {
+                                    var bookId = 0
+                                    var chapter = 0
+                                    var verse = 0
+                                    var tb = ""
+                                    var tl = ""
+                                    var bto = ""
+                                    reader.beginObject()
+                                    while (reader.hasNext()) {
+                                        when (reader.nextName()) {
+                                            "bookId" -> bookId = reader.nextInt()
+                                            "chapter" -> chapter = reader.nextInt()
+                                            "verse" -> verse = reader.nextInt()
+                                            "tb" -> tb = readNullableString(reader)
+                                            "tl" -> tl = readNullableString(reader)
+                                            "bto" -> bto = readNullableString(reader)
+                                            else -> reader.skipValue()
+                                        }
+                                    }
+                                    reader.endObject()
+
+                                    if (tb.isNotEmpty()) {
+                                        batch.add(VerseEntity(translation = "TB", bookId = bookId, chapter = chapter, verse = verse, text = tb))
+                                        tbCount++
+                                    }
+                                    if (tl.isNotEmpty()) {
+                                        batch.add(VerseEntity(translation = "TL", bookId = bookId, chapter = chapter, verse = verse, text = tl))
+                                        tlCount++
+                                    }
+                                    if (bto.isNotEmpty()) {
+                                        batch.add(VerseEntity(translation = "BTO", bookId = bookId, chapter = chapter, verse = verse, text = bto))
+                                        btoCount++
+                                    }
+
+                                    if (batch.size >= 2500) {
+                                        dao.insertVerses(batch)
+                                        batch.clear()
+                                    }
+                                }
+                                reader.endArray()
+                                if (batch.isNotEmpty()) {
+                                    dao.insertVerses(batch)
+                                    batch.clear()
+                                }
+                            }
+                        }
+                        else -> reader.skipValue()
                     }
                 }
-                add(
-                    BookMeta(
-                        id = obj.getInt("id"),
-                        nameId = obj.getString("nameId"),
-                        nameBatak = obj.getString("nameBatak"),
-                        testament = obj.getString("testament"),
-                        chapters = obj.getInt("chapters"),
-                        aliases = aliasesList
-                    )
-                )
+                reader.endObject()
             }
         }
+
         cachedBooks = books
 
-        val versesArray = root.getJSONArray("verses")
-        if (dao.countVerses() < versesArray.length() * 3) {
-            val entities = mutableListOf<VerseEntity>()
-            for (i in 0 until versesArray.length()) {
-                val obj = versesArray.getJSONObject(i)
-                val bookId = obj.getInt("bookId")
-                val chapter = obj.getInt("chapter")
-                val verse = obj.getInt("verse")
-                entities.add(VerseEntity(translation = "TB", bookId = bookId, chapter = chapter, verse = verse, text = obj.getString("tb")))
-                entities.add(VerseEntity(translation = "TL", bookId = bookId, chapter = chapter, verse = verse, text = obj.getString("tl")))
-                entities.add(VerseEntity(translation = "BTO", bookId = bookId, chapter = chapter, verse = verse, text = obj.getString("bto")))
-            }
-            dao.insertVerses(entities)
-
-            val seedCount = versesArray.length()
+        if (needInsertVerses) {
             dao.upsertPacks(
                 listOf(
-                    TranslationPackEntity("TB", "Indonesia — Terjemahan Baru", "Nasional (Offline)", true, seedCount),
-                    TranslationPackEntity("TL", "Indonesia — Terjemahan Lama", "Klasik (Offline)", true, seedCount),
-                    TranslationPackEntity("BTO", "Bahasa Batak Toba (Bibel)", "Sumatera Utara (Offline)", true, seedCount),
+                    TranslationPackEntity("TB", "Indonesia — Terjemahan Baru", "66 Kitab Offline", true, tbCount),
+                    TranslationPackEntity("TL", "Indonesia — Terjemahan Lama", "66 Kitab Offline", true, tlCount),
+                    TranslationPackEntity("BTO", "Bahasa Batak Toba (Bibel)", "66 Kitab Offline", true, btoCount),
                     TranslationPackEntity("KJV", "English — King James Version", "Internasional", false, 0),
                     TranslationPackEntity("WEB", "English — World English Bible", "Internasional", false, 0),
                     TranslationPackEntity("JAW", "Bahasa Jawa (Alkitab Jawi)", "Jawa Tengah & Timur", false, 0),
@@ -97,6 +140,57 @@ class AlkitabRepository(
             )
         }
         books
+    }
+
+    private fun readNullableString(reader: JsonReader): String {
+        return if (reader.peek() == JsonToken.NULL) {
+            reader.nextNull()
+            ""
+        } else {
+            reader.nextString()
+        }
+    }
+
+    private fun readBookMeta(reader: JsonReader): BookMeta {
+        var id = 0
+        var nameId = ""
+        var nameBatak = ""
+        var testament = ""
+        var chapters = 1
+        val aliases = mutableListOf<String>()
+
+        reader.beginObject()
+        while (reader.hasNext()) {
+            when (reader.nextName()) {
+                "id" -> id = reader.nextInt()
+                "nameId" -> nameId = readNullableString(reader)
+                "nameBatak" -> nameBatak = readNullableString(reader)
+                "testament" -> testament = readNullableString(reader)
+                "chapters" -> chapters = reader.nextInt()
+                "aliases" -> {
+                    if (reader.peek() == JsonToken.NULL) {
+                        reader.nextNull()
+                    } else {
+                        reader.beginArray()
+                        while (reader.hasNext()) {
+                            aliases.add(readNullableString(reader))
+                        }
+                        reader.endArray()
+                    }
+                }
+                else -> reader.skipValue()
+            }
+        }
+        reader.endObject()
+
+        return BookMeta(
+            id = id,
+            nameId = nameId,
+            nameBatak = nameBatak,
+            testament = testament,
+            chapters = chapters,
+            aliases = aliases
+        )
     }
 
     fun getBooks(): List<BookMeta> = cachedBooks

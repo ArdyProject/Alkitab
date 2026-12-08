@@ -35,6 +35,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ModalBottomSheet
@@ -112,6 +113,7 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
     val chapter by viewModel.chapter.collectAsState()
     val books by viewModel.books.collectAsState()
     val bookVerses by viewModel.bookVerses.collectAsState()
+    val availableChapters by viewModel.availableChapters.collectAsState()
     val searchQuery by viewModel.searchQuery.collectAsState()
     val searchResults by viewModel.searchResults.collectAsState()
     val targetScrollVerse by viewModel.targetScrollVerse.collectAsState()
@@ -122,6 +124,7 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
     val fontSizeSp by viewModel.fontSizeSp.collectAsState()
     val themeState by viewModel.themeState.collectAsState()
     val showTutorial by viewModel.showTutorial.collectAsState()
+    val isSeedingDb by viewModel.isSeedingDb.collectAsState()
 
     val bgColor = Color(themeState.bgColorHex)
     val textColor = Color(themeState.textColorHex)
@@ -423,6 +426,30 @@ fun AlkitabMainScreen(viewModel: AlkitabViewModel) {
                                             )
                                         }
                                     }
+                                }
+                            }
+                        } else if (readerRows.isEmpty() && isSeedingDb) {
+                            Box(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                                    modifier = Modifier.padding(24.dp)
+                                ) {
+                                    CircularProgressIndicator(color = highlightColor)
+                                    Text(
+                                        text = "Menyiapkan 66 kitab offline (Kejadian–Wahyu)...",
+                                        color = textColor,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                    Text(
+                                        text = "TB · TL · Batak Toba tersimpan permanen di perangkat.",
+                                        color = mutedText,
+                                        fontSize = 12.sp
+                                    )
                                 }
                             }
                         } else {
@@ -817,6 +844,14 @@ private fun BookAndChapterPicker(
     onSelect: (Int, Int) -> Unit
 ) {
     var pickedBook by remember { mutableStateOf(books.find { it.id == currentBookId } ?: books.firstOrNull()) }
+    var testamentFilter by remember { mutableStateOf("SEMUA") }
+    val filteredBooks = remember(books, testamentFilter) {
+        when (testamentFilter) {
+            "PL" -> books.filter { it.testament == "PL" }
+            "PB" -> books.filter { it.testament == "PB" }
+            else -> books
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -825,7 +860,32 @@ private fun BookAndChapterPicker(
             .padding(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("Pilih Kitab (66 Kitab)", color = textColor, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text("Pilih Kitab (66 Kitab)", color = textColor, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("SEMUA" to "Semua", "PL" to "PL", "PB" to "PB").forEach { (code, label) ->
+                    val active = testamentFilter == code
+                    Surface(
+                        onClick = { testamentFilter = code },
+                        color = if (active) highlightColor else Color.Transparent,
+                        shape = RoundedCornerShape(8.dp),
+                        border = BorderStroke(1.dp, if (active) highlightColor else borderStroke)
+                    ) {
+                        Text(
+                            text = label,
+                            color = if (active) contrastOn(highlightColor) else textColor,
+                            fontSize = 11.5.sp,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp)
+                        )
+                    }
+                }
+            }
+        }
 
         Row(
             modifier = Modifier
@@ -833,7 +893,7 @@ private fun BookAndChapterPicker(
                 .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            books.forEach { b ->
+            filteredBooks.forEach { b ->
                 val isSelected = b.id == pickedBook?.id
                 Surface(
                     onClick = { pickedBook = b },
@@ -861,7 +921,7 @@ private fun BookAndChapterPicker(
             val chaptersToShow = if (b.id == currentBookId && availableChapters.isNotEmpty()) {
                 availableChapters
             } else {
-                (1..minOf(b.chapters, 30)).toList()
+                (1..b.chapters).toList()
             }
             Row(
                 modifier = Modifier
