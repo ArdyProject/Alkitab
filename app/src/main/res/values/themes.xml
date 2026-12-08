@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Alkitab" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#171412</item>
+        <item name="android:statusBarColor">#171412</item>
+        <item name="android:navigationBarColor">#171412</item>
+    </style>
+</resources>

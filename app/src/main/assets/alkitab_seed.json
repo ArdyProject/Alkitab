@@ -1,0 +1,684 @@
+{
+  "books": [
+    {
+      "id": 1,
+      "nameId": "Kejadian",
+      "nameBatak": "1 Musa",
+      "testament": "PL",
+      "chapters": 50
+    },
+    {
+      "id": 2,
+      "nameId": "Keluaran",
+      "nameBatak": "2 Musa",
+      "testament": "PL",
+      "chapters": 40
+    },
+    {
+      "id": 3,
+      "nameId": "Imamat",
+      "nameBatak": "3 Musa",
+      "testament": "PL",
+      "chapters": 27
+    },
+    {
+      "id": 4,
+      "nameId": "Bilangan",
+      "nameBatak": "4 Musa",
+      "testament": "PL",
+      "chapters": 36
+    },
+    {
+      "id": 5,
+      "nameId": "Ulangan",
+      "nameBatak": "5 Musa",
+      "testament": "PL",
+      "chapters": 34
+    },
+    {
+      "id": 6,
+      "nameId": "Yosua",
+      "nameBatak": "Josua",
+      "testament": "PL",
+      "chapters": 24
+    },
+    {
+      "id": 7,
+      "nameId": "Hakim-hakim",
+      "nameBatak": "Panguhum",
+      "testament": "PL",
+      "chapters": 21
+    },
+    {
+      "id": 8,
+      "nameId": "Rut",
+      "nameBatak": "Rut",
+      "testament": "PL",
+      "chapters": 4
+    },
+    {
+      "id": 9,
+      "nameId": "1 Samuel",
+      "nameBatak": "1 Samuel",
+      "testament": "PL",
+      "chapters": 31
+    },
+    {
+      "id": 10,
+      "nameId": "2 Samuel",
+      "nameBatak": "2 Samuel",
+      "testament": "PL",
+      "chapters": 24
+    },
+    {
+      "id": 11,
+      "nameId": "1 Raja-raja",
+      "nameBatak": "1 Rajaraja",
+      "testament": "PL",
+      "chapters": 22
+    },
+    {
+      "id": 12,
+      "nameId": "2 Raja-raja",
+      "nameBatak": "2 Rajaraja",
+      "testament": "PL",
+      "chapters": 25
+    },
+    {
+      "id": 13,
+      "nameId": "1 Tawarikh",
+      "nameBatak": "1 Kronika",
+      "testament": "PL",
+      "chapters": 29
+    },
+    {
+      "id": 14,
+      "nameId": "2 Tawarikh",
+      "nameBatak": "2 Kronika",
+      "testament": "PL",
+      "chapters": 36
+    },
+    {
+      "id": 15,
+      "nameId": "Ezra",
+      "nameBatak": "Esra",
+      "testament": "PL",
+      "chapters": 10
+    },
+    {
+      "id": 16,
+      "nameId": "Nehemia",
+      "nameBatak": "Nehemia",
+      "testament": "PL",
+      "chapters": 13
+    },
+    {
+      "id": 17,
+      "nameId": "Ester",
+      "nameBatak": "Ester",
+      "testament": "PL",
+      "chapters": 10
+    },
+    {
+      "id": 18,
+      "nameId": "Ayub",
+      "nameBatak": "Job",
+      "testament": "PL",
+      "chapters": 42
+    },
+    {
+      "id": 19,
+      "nameId": "Mazmur",
+      "nameBatak": "Psalmen",
+      "testament": "PL",
+      "chapters": 150
+    },
+    {
+      "id": 20,
+      "nameId": "Amsal",
+      "nameBatak": "Poda",
+      "testament": "PL",
+      "chapters": 31
+    },
+    {
+      "id": 21,
+      "nameId": "Pengkhotbah",
+      "nameBatak": "Parjamita",
+      "testament": "PL",
+      "chapters": 12
+    },
+    {
+      "id": 22,
+      "nameId": "Kidung Agung",
+      "nameBatak": "Angka Ende",
+      "testament": "PL",
+      "chapters": 8
+    },
+    {
+      "id": 23,
+      "nameId": "Yesaya",
+      "nameBatak": "Jesaya",
+      "testament": "PL",
+      "chapters": 66
+    },
+    {
+      "id": 24,
+      "nameId": "Yeremia",
+      "nameBatak": "Jeremia",
+      "testament": "PL",
+      "chapters": 52
+    },
+    {
+      "id": 25,
+      "nameId": "Ratapan",
+      "nameBatak": "Andung-andung",
+      "testament": "PL",
+      "chapters": 5
+    },
+    {
+      "id": 26,
+      "nameId": "Yehezkiel",
+      "nameBatak": "Hesekiel",
+      "testament": "PL",
+      "chapters": 48
+    },
+    {
+      "id": 27,
+      "nameId": "Daniel",
+      "nameBatak": "Daniel",
+      "testament": "PL",
+      "chapters": 12
+    },
+    {
+      "id": 28,
+      "nameId": "Hosea",
+      "nameBatak": "Hosea",
+      "testament": "PL",
+      "chapters": 14
+    },
+    {
+      "id": 29,
+      "nameId": "Yoel",
+      "nameBatak": "Joel",
+      "testament": "PL",
+      "chapters": 3
+    },
+    {
+      "id": 30,
+      "nameId": "Amos",
+      "nameBatak": "Amos",
+      "testament": "PL",
+      "chapters": 9
+    },
+    {
+      "id": 31,
+      "nameId": "Obaja",
+      "nameBatak": "Obaja",
+      "testament": "PL",
+      "chapters": 1
+    },
+    {
+      "id": 32,
+      "nameId": "Yunus",
+      "nameBatak": "Jona",
+      "testament": "PL",
+      "chapters": 4
+    },
+    {
+      "id": 33,
+      "nameId": "Mikha",
+      "nameBatak": "Mika",
+      "testament": "PL",
+      "chapters": 7
+    },
+    {
+      "id": 34,
+      "nameId": "Nahum",
+      "nameBatak": "Nahum",
+      "testament": "PL",
+      "chapters": 3
+    },
+    {
+      "id": 35,
+      "nameId": "Habakuk",
+      "nameBatak": "Habakuk",
+      "testament": "PL",
+      "chapters": 3
+    },
+    {
+      "id": 36,
+      "nameId": "Zefanya",
+      "nameBatak": "Sepania",
+      "testament": "PL",
+      "chapters": 3
+    },
+    {
+      "id": 37,
+      "nameId": "Hagai",
+      "nameBatak": "Haggai",
+      "testament": "PL",
+      "chapters": 2
+    },
+    {
+      "id": 38,
+      "nameId": "Zakharia",
+      "nameBatak": "Sakaria",
+      "testament": "PL",
+      "chapters": 14
+    },
+    {
+      "id": 39,
+      "nameId": "Maleakhi",
+      "nameBatak": "Maleaki",
+      "testament": "PL",
+      "chapters": 4
+    },
+    {
+      "id": 40,
+      "nameId": "Matius",
+      "nameBatak": "Mateus",
+      "testament": "PB",
+      "chapters": 28
+    },
+    {
+      "id": 41,
+      "nameId": "Markus",
+      "nameBatak": "Markus",
+      "testament": "PB",
+      "chapters": 16
+    },
+    {
+      "id": 42,
+      "nameId": "Lukas",
+      "nameBatak": "Lukas",
+      "testament": "PB",
+      "chapters": 24
+    },
+    {
+      "id": 43,
+      "nameId": "Yohanes",
+      "nameBatak": "Johannes",
+      "testament": "PB",
+      "chapters": 21
+    },
+    {
+      "id": 44,
+      "nameId": "Kisah Para Rasul",
+      "nameBatak": "Ulaon ni Apostel",
+      "testament": "PB",
+      "chapters": 28
+    },
+    {
+      "id": 45,
+      "nameId": "Roma",
+      "nameBatak": "Rom",
+      "testament": "PB",
+      "chapters": 16
+    },
+    {
+      "id": 46,
+      "nameId": "1 Korintus",
+      "nameBatak": "1 Korint",
+      "testament": "PB",
+      "chapters": 16
+    },
+    {
+      "id": 47,
+      "nameId": "2 Korintus",
+      "nameBatak": "2 Korint",
+      "testament": "PB",
+      "chapters": 13
+    },
+    {
+      "id": 48,
+      "nameId": "Galatia",
+      "nameBatak": "Galatia",
+      "testament": "PB",
+      "chapters": 6
+    },
+    {
+      "id": 49,
+      "nameId": "Efesus",
+      "nameBatak": "Epesus",
+      "testament": "PB",
+      "chapters": 6
+    },
+    {
+      "id": 50,
+      "nameId": "Filipi",
+      "nameBatak": "Pilippi",
+      "testament": "PB",
+      "chapters": 4
+    },
+    {
+      "id": 51,
+      "nameId": "Kolose",
+      "nameBatak": "Kolosse",
+      "testament": "PB",
+      "chapters": 4
+    },
+    {
+      "id": 52,
+      "nameId": "1 Tesalonika",
+      "nameBatak": "1 Tessalonik",
+      "testament": "PB",
+      "chapters": 5
+    },
+    {
+      "id": 53,
+      "nameId": "2 Tesalonika",
+      "nameBatak": "2 Tessalonik",
+      "testament": "PB",
+      "chapters": 3
+    },
+    {
+      "id": 54,
+      "nameId": "1 Timotius",
+      "nameBatak": "1 Timoteus",
+      "testament": "PB",
+      "chapters": 6
+    },
+    {
+      "id": 55,
+      "nameId": "2 Timotius",
+      "nameBatak": "2 Timoteus",
+      "testament": "PB",
+      "chapters": 4
+    },
+    {
+      "id": 56,
+      "nameId": "Titus",
+      "nameBatak": "Titus",
+      "testament": "PB",
+      "chapters": 3
+    },
+    {
+      "id": 57,
+      "nameId": "Filemon",
+      "nameBatak": "Pilemon",
+      "testament": "PB",
+      "chapters": 1
+    },
+    {
+      "id": 58,
+      "nameId": "Ibrani",
+      "nameBatak": "Heber",
+      "testament": "PB",
+      "chapters": 13
+    },
+    {
+      "id": 59,
+      "nameId": "Yakobus",
+      "nameBatak": "Jakobus",
+      "testament": "PB",
+      "chapters": 5
+    },
+    {
+      "id": 60,
+      "nameId": "1 Petrus",
+      "nameBatak": "1 Petrus",
+      "testament": "PB",
+      "chapters": 5
+    },
+    {
+      "id": 61,
+      "nameId": "2 Petrus",
+      "nameBatak": "2 Petrus",
+      "testament": "PB",
+      "chapters": 3
+    },
+    {
+      "id": 62,
+      "nameId": "1 Yohanes",
+      "nameBatak": "1 Johannes",
+      "testament": "PB",
+      "chapters": 5
+    },
+    {
+      "id": 63,
+      "nameId": "2 Yohanes",
+      "nameBatak": "2 Johannes",
+      "testament": "PB",
+      "chapters": 1
+    },
+    {
+      "id": 64,
+      "nameId": "3 Yohanes",
+      "nameBatak": "3 Johannes",
+      "testament": "PB",
+      "chapters": 1
+    },
+    {
+      "id": 65,
+      "nameId": "Yudas",
+      "nameBatak": "Judas",
+      "testament": "PB",
+      "chapters": 1
+    },
+    {
+      "id": 66,
+      "nameId": "Wahyu",
+      "nameBatak": "Pangungkapon",
+      "testament": "PB",
+      "chapters": 22
+    }
+  ],
+  "verses": [
+    {
+      "bookId": 1,
+      "chapter": 1,
+      "verse": 1,
+      "tb": "Pada mulanya Allah menciptakan langit dan bumi.",
+      "tl": "Pada mulanya dijadikan Allah akan langit dan bumi.",
+      "bto": "Di mula ni mulana ditompa Debata langit dohot tano on."
+    },
+    {
+      "bookId": 1,
+      "chapter": 1,
+      "verse": 2,
+      "tb": "Bumi belum berbentuk dan kosong; gelap gulita menutupi samudera raya, dan Roh Allah melayang-layang di atas permukaan air.",
+      "tl": "Maka bumi itu lagi campur baur dan kosong, dan gelap gulita adalah di atas muka laut yang dalam, dan Roh Allah melayang-layanglah di atas muka air itu.",
+      "bto": "Dung i tarulang ma tano i gabe halongonan, jala holom marimpotimpot di atas lung i, jala Tondi ni Debata mangareapreap di atas ni angka aek."
+    },
+    {
+      "bookId": 1,
+      "chapter": 1,
+      "verse": 3,
+      "tb": "Berfirmanlah Allah: \"Jadilah terang.\" Lalu terang itu jadi.",
+      "tl": "Maka firman Allah: Hendaklah ada terang. Lalu terang itu pun jadilah.",
+      "bto": "Dung i mangkuling ma Debata: Jadi ma ho na tiur! Jadi tiur ma tutu."
+    },
+    {
+      "bookId": 1,
+      "chapter": 1,
+      "verse": 4,
+      "tb": "Allah melihat bahwa terang itu baik, lalu dipisahkan-Nyalah terang itu dari gelap.",
+      "tl": "Maka dilihat Allah akan terang itu, bahwa ia baiklah adanya, lalu diceraikan Allah terang itu dengan gelap.",
+      "bto": "Nunga denggan na tiur i diida Debata, jadi dibahen Debata ma parbolatan ni na tiur sian na holom."
+    },
+    {
+      "bookId": 1,
+      "chapter": 1,
+      "verse": 5,
+      "tb": "Dan Allah menamai terang itu siang, dan gelap itu malam. Jadilah petang dan jadilah pagi, itulah hari pertama.",
+      "tl": "Maka dinamai Allah akan terang itu siang dan akan gelap itu malam. Maka jadilah petang dan jadilah pagi, yaitu hari yang pertama.",
+      "bto": "Jadi digoar Debata ma na tiur i arian, jala na holom i digoar borngin. Dung i bot ma ari, torang ma ari muse, i ma ari parjolo."
+    },
+    {
+      "bookId": 19,
+      "chapter": 23,
+      "verse": 1,
+      "tb": "TUHAN adalah gembalaku, takkan kekurangan aku.",
+      "tl": "Bahwa Tuhanlah gembalaku, maka tiadalah aku akan kekurangan.",
+      "bto": "Jahowa do Siparmahan ahu, ndang tagamon hurangan ahu."
+    },
+    {
+      "bookId": 19,
+      "chapter": 23,
+      "verse": 2,
+      "tb": "Ia membaringkan aku di padang yang berumput hijau, Ia membimbing aku ke air yang tenang;",
+      "tl": "Iapun membaringkan daku di padang yang berumput hijau, dan dipimpin-Nya akan daku ke tepi air yang tenang.",
+      "bto": "Dipatongon do ahu tu jampalan angka na lomak, ditogutogu do ahu tu lambok ni angka aek."
+    },
+    {
+      "bookId": 19,
+      "chapter": 23,
+      "verse": 3,
+      "tb": "Ia menyegarkan jiwaku. Ia menuntun aku di jalan yang benar oleh karena nama-Nya.",
+      "tl": "Maka disegarkan-Nya jiwaku dan dihantarkan-Nya akan daku pada jalan yang benar oleh karena nama-Nya.",
+      "bto": "Dipasabam do rohangku, ditogu do ahu di dalan hatigoran ala ni goarNa i."
+    },
+    {
+      "bookId": 19,
+      "chapter": 23,
+      "verse": 4,
+      "tb": "Sekalipun aku berjalan dalam lembah kekelaman, aku tidak takut bahaya, sebab Engkau besertaku; gada-Mu dan tongkat-Mu, itulah yang menghibur aku.",
+      "tl": "Meskipun aku berjalan dalam lembah bayang-bayang maut, tiada juga aku takut bahaya, karena Engkau adalah sertaku; bahwa tongkat-Mu dan cemetimu itulah yang menghiburkan daku.",
+      "bto": "Ai nang pe mardalan ahu di rura linggoman ni hamatean, ndang huhabiari parmaraan, ai Ho do donganku; tungkotMu dohot batahiM mangapuli ahu."
+    },
+    {
+      "bookId": 19,
+      "chapter": 23,
+      "verse": 5,
+      "tb": "Engkau menyediakan hidangan bagiku, di hadapan lawanku; Engkau mengurapi kepalaku dengan minyak; pialaku penuh melimpah.",
+      "tl": "Engkau menyediakan meja hidangan di hadapanku di muka segala seteruku; Engkau menyirami kepalaku dengan minyak, maka pialaku pun penuh melimpah.",
+      "bto": "Ho do manutup meja di jolongku maradophon angka musungku, dimiahi Ho do ulungku, suksuk do panginumanhi."
+    },
+    {
+      "bookId": 19,
+      "chapter": 23,
+      "verse": 6,
+      "tb": "Kebajikan dan kemurahan belaka akan mengikuti aku, seumur hidupku; dan aku akan diam dalam rumah TUHAN sepanjang masa.",
+      "tl": "Sesungguhnya kebajikan dan kemurahan juga akan mengikut aku pada segala hari umur hidupku, dan aku akan diam dalam rumah Tuhan pada sepanjang masa.",
+      "bto": "Tongon tahe, denggan basa dohot asi ni roha mangihutihut ahu saleleng ahu mangolu, jala dung i mian ma ahu di bagasan joro ni Jahowa salelenglelengna."
+    },
+    {
+      "bookId": 20,
+      "chapter": 3,
+      "verse": 5,
+      "tb": "Percayalah kepada TUHAN dengan segenap hatimu, dan janganlah bersandar kepada pengertianmu sendiri.",
+      "tl": "Haraplah pada Tuhan dengan segenap hatimu, dan janganlah engkau bersandar kepada pengetahuanmu sendiri.",
+      "bto": "Marhaposan tu Jahowa ma ho sian nasa roham, jala unang marpangunsandean ho tu pingkiranmu sandiri."
+    },
+    {
+      "bookId": 20,
+      "chapter": 3,
+      "verse": 6,
+      "tb": "Akuilah Dia dalam segala lakumu, maka Ia akan meluruskan jalanmu.",
+      "tl": "Kenallah akan Dia dalam segala jalanmu, maka Ia kelak membetulkan segala lorongmu.",
+      "bto": "Sai Ibana ma tanda di nasa dalanmu, asa Ibana patigor angka dalanmu."
+    },
+    {
+      "bookId": 43,
+      "chapter": 1,
+      "verse": 1,
+      "tb": "Pada mulanya adalah Firman; Firman itu bersama-sama dengan Allah dan Firman itu adalah Allah.",
+      "tl": "Pada mulanya adalah Firman, dan Firman itu beserta dengan Allah, dan Firman itulah Allah.",
+      "bto": "Di mula ni mulana nunga adong Hata i, jala saor tu Debata do Hata i, jala Debata do Hata i."
+    },
+    {
+      "bookId": 43,
+      "chapter": 1,
+      "verse": 4,
+      "tb": "Dalam Dia ada hidup dan hidup itu adalah terang manusia.",
+      "tl": "Di dalam Dia itu adalah hidup, dan hidup itulah terang segala manusia.",
+      "bto": "Di bagasan Ibana do hangoluan i, jala hangoluan i do panondang ni jolma."
+    },
+    {
+      "bookId": 43,
+      "chapter": 1,
+      "verse": 5,
+      "tb": "Terang itu bercahaya di dalam kegelapan dan kegelapan itu tidak menguasainya.",
+      "tl": "Maka terang itu pun bercahaya di dalam gelap, dan tiada dapat gelap itu menerimanya.",
+      "bto": "Jala marsinondang do panondang i di bagasan na holom, alai ndang ditangkup na holom i."
+    },
+    {
+      "bookId": 43,
+      "chapter": 3,
+      "verse": 16,
+      "tb": "Karena begitu besar kasih Allah akan dunia ini, sehingga Ia telah mengaruniakan Anak-Nya yang tunggal, supaya setiap orang yang percaya kepada-Nya tidak binasa, melainkan beroleh hidup yang kekal.",
+      "tl": "Karena demikianlah kasih Allah akan dunia ini, sehingga dikaruniakan-Nya Anak-Nya yang tunggal itu, supaya barangsiapa yang percaya akan Dia tiada akan binasa, melainkan beroleh hidup yang kekal.",
+      "bto": "Ai songon on do holong ni roha ni Debata di portibi on, pola do AnakNa na sasada i dilehon, asa unang mago ganup na porsea di Ibana, asa hangoluan na salelenglelengna di ibana."
+    },
+    {
+      "bookId": 43,
+      "chapter": 3,
+      "verse": 17,
+      "tb": "Sebab Allah mengutus Anak-Nya ke dalam dunia bukan untuk menghakimi dunia, melainkan untuk menyelamatkannya oleh Dia.",
+      "tl": "Karena bukannya Allah menyuruhkan Anak-Nya ke dalam dunia ini akan menghukumkan dunia, melainkan supaya dunia ini diselamatkan oleh Dia.",
+      "bto": "Ai ndang disuru Debata AnakNa i tu portibi on, asa uhumanNa portibi on; naeng paluaonNa portibi on marhite sian Ibana, umbahen na disuru."
+    },
+    {
+      "bookId": 40,
+      "chapter": 5,
+      "verse": 3,
+      "tb": "Berbahagialah orang yang miskin di hadapan Allah, karena merekalah yang empunya Kerajaan Sorga.",
+      "tl": "Berbahagialah segala orang yang miskin hatinya, karena merekalah yang empunya kerajaan surga.",
+      "bto": "Martua ma na pogos tondi, ai di nasida do harajaon banua ginjang i!"
+    },
+    {
+      "bookId": 40,
+      "chapter": 5,
+      "verse": 14,
+      "tb": "Kamu adalah terang dunia. Kota yang terletak di atas gunung tidak mungkin tersembunyi.",
+      "tl": "Kamulah terang dunia ini. Maka sebuah negeri yang terletak di atas gunung tiada dapat disembunyikan.",
+      "bto": "Hamu do panondang ni portibi on! Ndang tarbahen so tarida huta na di atas dolok."
+    },
+    {
+      "bookId": 40,
+      "chapter": 5,
+      "verse": 16,
+      "tb": "Demikianlah hendaknya terangmu bercahaya di depan orang, supaya mereka melihat perbuatanmu yang baik dan memuliakan Bapamu yang di sorga.",
+      "tl": "Demikianlah juga hendaklah terangmu bercahaya di hadapan sekalian orang, supaya dilihatnya perbuatanmu yang baik, lalu mempermuliakan Bapamu yang di surga.",
+      "bto": "Naeng songon i ma marsinondang panondangmuna di jolo ni halak, asa diida nasida pambahenanmuna na denggan i, gabe dipuji nasida Amamuna na di banua ginjang i."
+    },
+    {
+      "bookId": 45,
+      "chapter": 8,
+      "verse": 28,
+      "tb": "Kita tahu sekarang, bahwa Allah turut bekerja dalam segala sesuatu untuk mendatangkan kebaikan bagi mereka yang mengasihi Dia, yaitu bagi mereka yang terpanggil sesuai dengan rencana Allah.",
+      "tl": "Maka kita ketahui bahwa segala sesuatu mendatangkan kebajikan bagi orang yang mengasihi Allah, yaitu bagi orang yang terpanggil menurut maksud-Nya.",
+      "bto": "Alai taboto do, saluhutna do manumpak tu na denggan di angka na marholong ni roha di Debata, angka na jinouNa sian tahiNa hian."
+    },
+    {
+      "bookId": 45,
+      "chapter": 8,
+      "verse": 31,
+      "tb": "Sebab itu apakah yang akan kita katakan tentang semuanya itu? Jika Allah di pihak kita, siapakah yang akan melawan kita?",
+      "tl": "Apakah lagi hendak kita katakan akan hal ini? Jikalau Allah di pihak kita, siapakah lawan kita?",
+      "bto": "Antong, dia ma dohononta taringot tusi? Molo Debata donganta, ise ma alonta?"
+    },
+    {
+      "bookId": 46,
+      "chapter": 13,
+      "verse": 4,
+      "tb": "Kasih itu sabar; kasih itu murah hati; ia tidak cemburu. Ia tidak memegahkan diri dan tidak sombong.",
+      "tl": "Adapun kasih itu panjang sabar dan murah hati; tiada ia dengki; tiada ia memegahkan diri dan tiada ia sombong.",
+      "bto": "Na lambas do roha ni haholongon i, jala na basar; ndang mangiburu haholongon i, ndang tenga, ndang dipaburnangburnang dirina."
+    },
+    {
+      "bookId": 46,
+      "chapter": 13,
+      "verse": 13,
+      "tb": "Demikianlah tinggal ketiga hal ini, yaitu iman, pengharapan dan kasih, dan yang paling besar di antaranya ialah kasih.",
+      "tl": "Sekarang ini tinggallah iman, pengharapan dan kasih, ketiga perkara ini; tetapi yang terutama di antara ketiganya itu ialah kasih.",
+      "bto": "Asa tolu do na hot i: Haporseaon, pangkirimon dohot haholongon; alai haholongon i do na umbalga sian i."
+    },
+    {
+      "bookId": 50,
+      "chapter": 4,
+      "verse": 6,
+      "tb": "Janganlah hendaknya kamu kuatir tentang apapun juga, tetapi nyatakanlah dalam segala hal keinginanmu kepada Allah dalam doa dan permohonan dengan ucapan syukur.",
+      "tl": "Janganlah kamu kuatir akan barang sesuatu apa pun, melainkan di dalam segala hal nyatakanlah segala permintaanmu kepada Allah dengan doa dan permohonan beserta dengan ucapan syukur.",
+      "bto": "Unang holsoan hamu taringot tu agia aha; alai sandok pabotohon hamu ma tu Debata angka pangidoanmuna marhitehite tangiang dohot elehelek mardongan mauliate."
+    },
+    {
+      "bookId": 50,
+      "chapter": 4,
+      "verse": 13,
+      "tb": "Segala perkara dapat kutanggung di dalam Dia yang memberi kekuatan kepadaku.",
+      "tl": "Segala perkara dapat aku menanggung di dalam Dia yang menguatkan daku.",
+      "bto": "Saluhutna do tarpatupa ahu marhitehite Ibana, na margogoihon ahu!"
+    }
+  ]
+}
